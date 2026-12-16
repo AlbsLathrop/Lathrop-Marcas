@@ -14,7 +14,7 @@ export default function Privacidad() {
         <section>
           <h2 className="text-2xl font-display font-bold text-ink mb-4">1. Responsable del Tratamiento</h2>
           <p>
-            Alberto Lathrop (en adelante, "Empresa") es responsable del tratamiento de los datos personales que usted proporciona a través de este sitio web.
+            Alberto Lathrop (en adelante, &quot;Empresa&quot;) es responsable del tratamiento de los datos personales que usted proporciona a través de este sitio web.
           </p>
         </section>
 

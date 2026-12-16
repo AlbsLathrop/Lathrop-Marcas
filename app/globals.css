@@ -2,11 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
-
 @layer base {
   :root {
-    --font-geist-mono: 'JetBrains Mono', monospace;
+    /* JetBrains Mono se carga con next/font en app/layout.tsx */
+    --font-geist-mono: var(--font-mono), monospace;
   }
 
   html {
@@ -603,5 +602,120 @@
 
   .card-hover:hover {
     transform: none;
+  }
+}
+
+/* ── Landing pro ─────────────────────────────────────────── */
+
+/* Aparición suave al hacer scroll (components/Reveal.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tarjetas: leve elevación y borde azure al hover */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  border-color: #4a7ba7;
+  box-shadow: 0 14px 32px -18px rgba(11, 26, 47, 0.35);
+}
+
+/* Logos de clientes: gris que pasa a color al hover */
+.logo-gray {
+  filter: grayscale(1);
+  opacity: 0.62;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+.logo-gray:hover {
+  filter: none;
+  opacity: 1;
+}
+
+/* Fondo sutil de puntos en el hero */
+.dot-grid {
+  background-image: radial-gradient(rgba(11, 26, 47, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 80%);
+}
+.grid-lines-dark {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subrayado animado del titular */
+.underline-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: underline-draw 0.9s 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes underline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Botón principal de WhatsApp */
+.btn-wa {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.btn-wa:hover {
+  transform: translateY(-2px);
+}
+
+/* FAQ con <details> */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+}
+.faq-plus {
+  transition: transform 0.2s ease;
+}
+
+/* Reseñas en móvil: carrusel con scroll-snap, sin JS */
+.snap-row {
+  scrollbar-width: none;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Espacio para la barra fija de WhatsApp en móvil */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-lift,
+  .logo-gray,
+  .btn-wa,
+  .faq-plus {
+    transition: none;
+  }
+  .card-lift:hover,
+  .btn-wa:hover {
+    transform: none;
+  }
+  .underline-draw path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

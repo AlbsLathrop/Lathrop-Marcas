@@ -1,75 +1,33 @@
-"use client";
-
 import Image from 'next/image'
+
+const links = [
+  { href: '#como-lo-resuelvo', label: 'Cómo lo resuelvo' },
+  { href: '#como-empezamos', label: 'Cómo empezamos' },
+  { href: '#faq', label: 'Preguntas' },
+]
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white py-12 md:py-16">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        {/* Top Section */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 pb-8 border-b border-white/10">
-          {/* Logo */}
-          <div className="flex justify-center md:justify-start">
-            <a href="/" className="flex items-center">
-              <Image
-                src="/images/lathrop-logo-light.png"
-                width={462}
-                height={160}
-                className="h-10 md:h-10 w-auto"
-                alt="Lathrop Marcas"
-              />
-            </a>
-          </div>
-
-          {/* Links */}
-          <nav className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-            <a
-              href="#proceso"
-              className="px-4 py-1 md:py- min-h-11 md:min-h-auto inline-flex items-center justify-center font-medium text-sm uppercase tracking-widest transition-colors duration-200"
-              style={{ color: 'rgba(255,255,255,0.6)' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = 'white'}
-              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
-            >
-              PROCESO
-            </a>
-            <a
-              href="#planes"
-              className="px-4 py-1 md:py- min-h-11 md:min-h-auto inline-flex items-center justify-center font-medium text-sm uppercase tracking-widest transition-colors duration-200"
-              style={{ color: 'rgba(255,255,255,0.6)' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = 'white'}
-              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
-            >
-              PLANES
-            </a>
-            <a
-              href="#faq"
-              className="px-4 py-1 md:py- min-h-11 md:min-h-auto inline-flex items-center justify-center font-medium text-sm uppercase tracking-widest transition-colors duration-200"
-              style={{ color: 'rgba(255,255,255,0.6)' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = 'white'}
-              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
-            >
-              FAQ
-            </a>
+    <footer className="border-t border-white/10 bg-ink py-12 text-white">
+      <div className="mx-auto max-w-6xl px-4 md:px-8">
+        <div className="flex flex-col gap-6 border-b border-white/10 pb-8 md:flex-row md:items-center md:justify-between">
+          <a href="/" className="flex items-center" aria-label="Lathrop Marcas, inicio">
+            <Image src="/images/lathrop-logo-light.png" width={462} height={160} className="h-9 w-auto" alt="Lathrop Marcas" />
+          </a>
+          <nav className="flex flex-wrap gap-x-6 gap-y-1">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="inline-flex min-h-12 items-center text-sm text-white/70 transition-colors hover:text-white">
+                {l.label}
+              </a>
+            ))}
           </nav>
         </div>
-
-        {/* Bottom Section */}
-        <div className="pt-8 space-y-1 text-center md:text-left">
-          <p className="text-sm text-gray-400">
-            © 2026 Lathrop Marcas. Todos los derechos reservados.
-          </p>
-          <p className="text-sm text-gray-400">
-            Alberto Lathrop · Abogado · Propiedad Industrial · Registro y
-            gestión ante el INAPI · Chile
-          </p>
-          <p className="text-sm text-gray-400 min-h-11 md:min-h-auto inline-flex items-center">
-            <a
-              href="/privacidad"
-              className="px-3 py-2 inline-flex items-center justify-center text-gray-400 hover:text-white transition-colors min-h-11 md:min-h-auto"
-            >
-              Política de Privacidad
-            </a>
-          </p>
+        <div className="space-y-1 pt-8 text-sm text-white/60">
+          <p>© 2026 Lathrop Marcas. Todos los derechos reservados.</p>
+          <p>Alberto Lathrop · Abogado · Propiedad Industrial · Registro y gestión ante el INAPI · Chile</p>
+          <a href="/privacidad" className="inline-flex min-h-12 items-center text-white/60 transition-colors hover:text-white">
+            Política de Privacidad
+          </a>
         </div>
       </div>
     </footer>

@@ -1,97 +1,64 @@
+import Reveal from './Reveal'
+
+const etapas = [
+  {
+    num: '01',
+    title: 'Antes de presentar',
+    desc: 'Busco marcas idénticas y parecidas, analizo el riesgo y defino en qué clases va tu marca. Si hay un problema, lo sabes antes de invertir.',
+  },
+  {
+    num: '02',
+    title: 'Durante el trámite',
+    desc: 'Presento la solicitud y sigo el expediente. Si el INAPI hace observaciones o alguien se opone, defiendo tu marca. Tú no persigues nada.',
+  },
+  {
+    num: '03',
+    title: 'Después del título',
+    desc: 'Tu marca queda registrada por diez años renovables. Vigilo que nadie presente una parecida y te aviso si pasa.',
+  },
+]
+
 export default function Process() {
-  const steps = [
-    { num: 'Etapa 01', title: 'Antes de presentar', desc: 'Analizo el registro, detecto conflictos y defino en qué clases va tu marca. Es donde se decide si el expediente va a caminar o a chocar.' },
-    { num: 'Etapa 02', title: 'Durante el trámite', desc: 'Presento la solicitud y hago el seguimiento completo. Si el INAPI formula observaciones o alguien se opone, defiendo tu marca. Tú sigues operando: no tienes que perseguir nada.' },
-    { num: 'Etapa 03', title: 'Después del título', desc: 'Tu marca queda protegida por diez años renovables. Te acompaño en renovaciones y en la vigilancia del registro.' },
-  ]
-
   return (
-    <section id="proceso" className="bg-white py-14 md:py-24">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        {/* Header */}
-        <div className="mb-12 md:mb-16">
-          <p className="font-mono text-xs font-medium text-azure uppercase tracking-widest mb-3">El Proceso</p>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-ink mb-6 leading-tight">
-            De estar en peligro a marca registrada y protegida.
+    <section id="como-lo-resuelvo" className="bg-bone py-16 md:py-24" aria-labelledby="proceso-titulo">
+      <div className="mx-auto max-w-6xl px-4 md:px-8">
+        <Reveal className="max-w-3xl">
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-azure-deep">Cómo lo resuelvo</p>
+          <h2 id="proceso-titulo" className="font-display text-3xl font-bold leading-tight text-ink md:text-5xl">
+            Yo me encargo de todo. Antes, durante y después.
           </h2>
-          <p className="text-lg text-graphite max-w-56ch text-pretty">
-            Sin sorpresas, sin fricción comercial. Cada etapa tiene un responsable claro: yo.
+          <p className="mt-5 text-lg leading-relaxed text-graphite">
+            Mismo abogado de principio a fin. Te mantengo al día por WhatsApp en cada etapa, sin que tengas que preguntar.
           </p>
-        </div>
+        </Reveal>
 
-        {/* PLAZOS Band — Two-part layout */}
-        <div className="bg-white border border-slate-200 rounded-[8px] px-6 md:px-8 py-1 md:py- mb-12 md:mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            {/* Left: Label and timeframe */}
-            <div>
-              <p className="font-mono text-xs text-azure uppercase tracking-widest mb-1">Plazos INAPI</p>
-              <h3 className="text-3xl md:text-4xl font-display font-bold text-ink">6 a 12 meses<sup className="text-base text-graphite">*</sup></h3>
-            </div>
-            {/* Right: Description */}
-            <div>
-              <p className="text-sm text-graphite leading-relaxed">El rango depende de la clase, de si alguien se opone y de las observaciones que formule el INAPI. Lo que sí es fijo: mi seguimiento del expediente durante todo el trámite.<sup>*</sup></p>
-            </div>
-          </div>
-          <div className="mt-3 pt-3 border-t border-slate-200">
-            <p className="text-xs text-graphite/70">
-              <sup>*</sup>Plazo referencial. Cada expediente depende de los tiempos del INAPI y no puede garantizarse.
+        <Reveal className="mt-12">
+          <ol className="grid gap-4 md:grid-cols-3">
+            {etapas.map((e) => (
+              <li key={e.num} className="card-lift relative rounded-xl border border-bone-line bg-white p-6 md:p-7">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-azure-deep">Etapa {e.num}</span>
+                <h3 className="mt-3 font-display text-xl font-bold text-ink">{e.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-graphite">{e.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+
+        <Reveal className="mt-6 grid items-center gap-4 rounded-xl border border-bone-line bg-white p-6 md:grid-cols-[auto_1fr] md:gap-10 md:p-8">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-azure-deep">Plazo del trámite</p>
+            <p className="mt-1 font-display text-3xl font-bold text-ink md:text-4xl">
+              6 a 8 meses<sup className="text-base text-graphite">*</sup>
             </p>
           </div>
-        </div>
-
-        {/* Steps Grid — 3x2 in desktop, single column in mobile */}
-        <div className="hidden md:grid md:grid-cols-3 md:gap-8 lg:gap-12">
-          {steps.map((step, idx) => (
-            <div key={idx} className="flex flex-col">
-              {/* Step Card */}
-              <div className="flex-grow mb-4">
-                <p className="font-mono text-xs text-azure font-medium uppercase tracking-widest mb-2">
-                  {step.num}
-                </p>
-                <h3 className="text-lg font-display font-bold text-ink mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-graphite leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-
-              {/* Connector (right arrow) — Between etapas */}
-              {(idx === 0 || idx === 1) && (
-                <div className="text-brass text-lg font-medium mb-2 md:mb-4 text-right pr-4">
-                  →
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile — Single column with down arrows */}
-        <div className="md:hidden space-y-1">
-          {steps.map((step, idx) => (
-            <div key={idx}>
-              {/* Step Card */}
-              <div>
-                <p className="font-mono text-xs text-azure font-medium uppercase tracking-widest mb-2">
-                  {step.num}
-                </p>
-                <h3 className="text-lg font-display font-bold text-ink mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-graphite leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-
-              {/* Connector (down arrow) */}
-              {idx < 2 && (
-                <div className="flex justify-center text-brass text-lg font-medium py-2">
-                  ↓
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+          <p className="text-[15px] leading-relaxed text-graphite">
+            Depende de la clase, de si alguien se opone y de las observaciones del INAPI. Lo fijo es mi seguimiento durante todo el
+            trámite.
+            <span className="mt-2 block text-xs text-graphite/90">
+              *Plazo referencial. Depende de los tiempos del INAPI y no se puede garantizar.
+            </span>
+          </p>
+        </Reveal>
       </div>
     </section>
   )

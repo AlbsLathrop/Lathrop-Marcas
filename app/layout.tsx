@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Space_Grotesk, Inter } from 'next/font/google'
+import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -20,6 +20,13 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-mono',
+  weight: ['500'],
+})
+
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -30,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://lathropmarcas.cl'),
   title: 'Registro de Marca en Chile · Lathrop Marcas',
   description:
-    'Asesoría técnica en registro de marcas ante el INAPI. Para negocios de servicios y productos que ya operan y necesitan proteger su nombre con criterio técnico.',
+    'Abogado especialista en marcas en Chile. Reviso, presento y defiendo tu marca ante el INAPI. Tú sigues vendiendo.',
   keywords: [
     'registro de marcas',
     'INAPI',
@@ -42,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Registro de Marca en Chile · Lathrop Marcas',
     description:
-      'Asesoría técnica en registro de marcas ante el INAPI. Para negocios de servicios y productos que ya operan y necesitan proteger su nombre con criterio técnico.',
+      'Abogado especialista en marcas en Chile. Reviso, presento y defiendo tu marca ante el INAPI. Tú sigues vendiendo.',
     url: 'https://lathropmarcas.cl',
     type: 'website',
     locale: 'es_CL',
@@ -59,7 +66,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Registro de Marca en Chile · Lathrop Marcas',
     description:
-      'Asesoría técnica en registro de marcas ante el INAPI. Para negocios de servicios y productos que ya operan y necesitan proteger su nombre con criterio técnico.',
+      'Abogado especialista en marcas en Chile. Reviso, presento y defiendo tu marca ante el INAPI. Tú sigues vendiendo.',
     images: ['/images/og.jpg'],
   },
   icons: {
@@ -76,13 +83,16 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${spaceGrotesk.variable} ${inter.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <noscript>
+          <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
 
         {/* Meta Pixel */}
         <Script
@@ -128,7 +138,7 @@ export default function RootLayout({
                 name: 'Chile',
               },
               serviceType: 'Asesoría en Propiedad Industrial',
-              description: 'Asesoría técnica en registro de marcas ante el INAPI. Para negocios de servicios y productos que ya operan y necesitan proteger su nombre con criterio técnico.',
+              description: 'Abogado especialista en marcas en Chile. Reviso, presento y defiendo tu marca ante el INAPI. Tú sigues vendiendo.',
             }),
           }}
         />
