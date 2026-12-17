@@ -32,18 +32,27 @@ const casos = [
   },
 ]
 
+// Reseñas de Google: texto tal cual lo escribió cada cliente (sin corregir).
 const resenas = [
   {
-    text: 'Desde la comunicación clara y constante hasta la estrategia personalizada y efectiva. Me orientaron y ayudaron en todo momento. 100% recomendados.',
-    name: 'Lester Acuña',
+    text: 'Excelente servicio. El equipo demostró gran experiencia en propiedad intelectual, resolviendo mis dudas de manera clara y eficiente. Destaco su profesionalismo, rapidez y constante comunicación durante todo el proceso. Me sentí respaldado en cada etapa con Alberto. ¡Altamente recomendados!',
+    name: 'Ignacio J.',
   },
   {
-    text: 'Excelente asesoría legal. Fue clave la fijación en los pequeños detalles de mi situación por parte de Alberto, que me permitieron tomar una decisión acertada y estratégica.',
-    name: 'Pedro Pablo Rojas Muñoz',
+    text: 'Excelente asesoría legal. Fue clave la fijación en los pequeños detalles de mi situación por parte de Alberto que me permitieron tomar una decisión acertada y estratégica. Muchísimas gracias!',
+    name: 'Pedro Pablo R.',
   },
   {
-    text: 'El equipo demostró gran experiencia en propiedad intelectual, resolviendo mis dudas de manera clara y eficiente. Me sentí respaldado en cada etapa con Alberto.',
-    name: 'Ignacio Jasen',
+    text: 'Excelente trabajo confiable y transparente continuaron preocupado de principio a fin de mi caso , muy recomendable muy buen abogado y sincero agradecimiento por su trabajo y profesionalismo.',
+    name: 'Diego D.',
+  },
+  {
+    text: 'Tremenda atención profesional. Muy personalizada y con excelentes medios y resultados. Muy recomendables.',
+    name: 'Cristóbal S.',
+  },
+  {
+    text: 'Tremendos profesionales, en corto tiempo te dejan muy tranquilo con respecto a tu proyecto. Recomendado full!',
+    name: 'Tromex',
   },
 ]
 
