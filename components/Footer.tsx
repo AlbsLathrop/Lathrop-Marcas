@@ -3,9 +3,9 @@ import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/contact'
 import WaButton, { WaIcon } from './WaButton'
 
 const links = [
-  { href: '#como-lo-resuelvo', label: 'Cómo lo resuelvo' },
-  { href: '#como-empezamos', label: 'Cómo empezamos' },
-  { href: '#faq', label: 'Preguntas' },
+  { href: '/#como-lo-resuelvo', label: 'Cómo lo resuelvo' },
+  { href: '/#como-empezamos', label: 'Cómo empezamos' },
+  { href: '/#faq', label: 'Preguntas' },
 ]
 
 const contacto = 'inline-flex min-h-12 items-center gap-2.5 text-sm text-white/80 transition-colors hover:text-white'
@@ -63,9 +63,14 @@ export default function Footer() {
         <div className="space-y-1 pt-8 text-sm text-white/60">
           <p>© 2026 Lathrop Marcas. Todos los derechos reservados.</p>
           <p>Alberto Lathrop · Abogado · Propiedad Industrial · Registro y gestión ante el INAPI · Chile</p>
-          <a href="/privacidad" className="inline-flex min-h-12 items-center text-white/60 transition-colors hover:text-white">
-            Política de Privacidad
-          </a>
+          <div className="flex flex-wrap gap-x-6">
+            <a href="/privacidad" className="inline-flex min-h-12 items-center text-white/60 transition-colors hover:text-white">
+              Política de Privacidad
+            </a>
+            <a href="/terminos" className="inline-flex min-h-12 items-center text-white/60 transition-colors hover:text-white">
+              Términos de Uso
+            </a>
+          </div>
         </div>
       </div>
     </footer>
