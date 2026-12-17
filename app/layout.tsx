@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppLeadTracker from '@/components/WhatsAppLeadTracker'
 import AttributionTracker from '@/components/AttributionTracker'
+import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/contact'
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -140,6 +141,8 @@ export default function RootLayout({
                 name: 'Chile',
               },
               serviceType: 'Asesoría en Propiedad Industrial',
+              email: CONTACT_EMAIL,
+              sameAs: [INSTAGRAM_URL],
               description: 'Abogado especialista en marcas en Chile. Reviso, presento y defiendo tu marca ante el INAPI. Tú sigues vendiendo.',
             }),
           }}

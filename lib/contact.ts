@@ -31,7 +31,6 @@ export function whatsappLink(origin: WhatsAppOrigin): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGES[origin])}`;
 }
 
-// Otros canales (footer). El correo es el que ya figura en la política de privacidad.
-export const CONTACT_EMAIL = 'alathrop@abogapymes.cl';
-// Pendiente: URL del Instagram de Lathrop Marcas. Mientras esté vacío, el footer no muestra el enlace.
-export const INSTAGRAM_URL = '';
+// Otros canales (footer, política de privacidad y JSON-LD).
+export const CONTACT_EMAIL = 'alberto@lathropmarcas.cl';
+export const INSTAGRAM_URL = 'https://www.instagram.com/lathropmarcas/';
