@@ -2,15 +2,25 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// Contador animado. Solo para cifras verificadas. Sin animación con prefers-reduced-motion.
-export default function CountUp({ to, durationMs = 1400 }: { to: number; durationMs?: number }) {
+// Contador animado. Solo para cifras verificadas.
+// El valor inicial (y el del HTML del servidor) es siempre el final: sin JavaScript, o con
+// prefers-reduced-motion, se ve el número final. El conteo corre solo en el cliente, al entrar en
+// pantalla, y parte desde un valor cercano (no desde 0).
+export default function CountUp({
+  to,
+  from = Math.round(to * 0.8),
+  durationMs = 1100,
+}: {
+  to: number;
+  from?: number;
+  durationMs?: number;
+}) {
   const [value, setValue] = useState(to);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setValue(0);
     let frame = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -19,7 +29,7 @@ export default function CountUp({ to, durationMs = 1400 }: { to: number; duratio
         const start = performance.now();
         const tick = (now: number) => {
           const p = Math.min(1, (now - start) / durationMs);
-          setValue(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          setValue(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
           if (p < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -31,7 +41,7 @@ export default function CountUp({ to, durationMs = 1400 }: { to: number; duratio
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [to, durationMs]);
+  }, [to, from, durationMs]);
 
   return (
     <span ref={ref} className="tabular-nums">

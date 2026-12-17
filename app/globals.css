@@ -789,23 +789,21 @@
   }
 }
 
-/* Tarjeta Markea del hero: cursor de la búsqueda */
-.caret {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 2px;
-  vertical-align: -0.15em;
-  background: #1980f6;
-  animation: caret 1s steps(1) infinite;
-}
-@keyframes caret {
-  50% {
-    opacity: 0;
+/* Tarjeta Markea del hero: solo las barras de riesgo se llenan (menos de 1 s). Sin JS, y sin
+   animación con prefers-reduced-motion, se ven llenas desde el primer frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .risk-fill {
+    transform-origin: left center;
+    animation: risk-fill 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   }
 }
-.risk-bar {
-  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes risk-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -814,11 +812,5 @@
   }
   .card-lift:hover {
     transform: none;
-  }
-  .caret {
-    animation: none;
-  }
-  .risk-bar {
-    transition: none;
   }
 }
