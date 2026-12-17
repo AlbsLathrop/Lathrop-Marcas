@@ -32,18 +32,44 @@ const casos = [
   },
 ]
 
+// Reseñas de Google: texto tal cual lo escribió cada cliente (sin corregir).
+// […] marca dónde se quitó texto; no se agregó ni reescribió nada.
 const resenas = [
   {
-    text: 'Desde la comunicación clara y constante hasta la estrategia personalizada y efectiva. Me orientaron y ayudaron en todo momento. 100% recomendados.',
-    name: 'Lester Acuña',
+    text: 'Excelente servicio. El equipo demostró gran experiencia en propiedad intelectual, resolviendo mis dudas de manera clara y eficiente. Destaco su profesionalismo, rapidez y constante comunicación durante todo el proceso. Me sentí respaldado en cada etapa con Alberto. ¡Altamente recomendados!',
+    name: 'Ignacio J.',
   },
   {
-    text: 'Excelente asesoría legal. Fue clave la fijación en los pequeños detalles de mi situación por parte de Alberto, que me permitieron tomar una decisión acertada y estratégica.',
-    name: 'Pedro Pablo Rojas Muñoz',
+    text: 'Excelente asesoría legal. Fue clave la fijación en los pequeños detalles de mi situación por parte de Alberto que me permitieron tomar una decisión acertada y estratégica. Muchísimas gracias!',
+    name: 'Pedro Pablo R.',
   },
   {
-    text: 'El equipo demostró gran experiencia en propiedad intelectual, resolviendo mis dudas de manera clara y eficiente. Me sentí respaldado en cada etapa con Alberto.',
-    name: 'Ignacio Jasen',
+    text: 'Excelente trabajo confiable y transparente continuaron preocupado de principio a fin de mi caso , muy recomendable muy buen abogado y sincero agradecimiento por su trabajo y profesionalismo.',
+    name: 'Diego D.',
+  },
+  {
+    text: 'Tuve una excelente experiencia […] desde la comunicación clara y constante hasta la estrategia personalizada y efectiva. El equipo tuvo un excelente manejo en mi caso […] mostrando profesionalismo, conocimiento y dedicación, dando siempre además un trato personal y humano. Me orientaron y ayudaron en todo momento […] 100% recomendados.',
+    name: 'Lester A.',
+  },
+  {
+    text: '[…] lo que hay son emprendedores prestandoles servicios a otros emprendedores. Por lo tanto, entienden la realidad de uno, son muy cercanos y confiables cuando las cosas se ponen dificiles en tu proyecto. Los recomiendo totalmente.',
+    name: 'Nicolas D.',
+  },
+  {
+    text: 'Agradecer […] por la ayuda tan profesional que ha brindado a mi empresa de seguridad . Cabe destacar que ante cualquier duda o ignorancia empatiza y se toma el tiempo de explicar al detalle .',
+    name: 'Pamela C.',
+  },
+  {
+    text: 'Tremendos profesionales, en corto tiempo te dejan muy tranquilo con respecto a tu proyecto. Recomendado full!',
+    name: 'Ricardo M.',
+  },
+  {
+    text: 'Me ayudaron mucho con mi emprendimiento. Respondían siempre y la atención increíble! Los recomiendo!!',
+    name: 'María José L.',
+  },
+  {
+    text: 'Excelente servicio y disposición!',
+    name: 'Catalina M.',
   },
 ]
 
