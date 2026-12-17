@@ -15,7 +15,7 @@ export default function Hero() {
     <section className="relative overflow-hidden bg-bone">
       <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 pb-12 pt-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14 md:px-8 md:pb-24 md:pt-16">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 pb-12 pt-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14 lg:grid-cols-[1.3fr_0.7fr] md:px-8 md:pb-24 md:pt-16">
         <div>
           {/* Móvil: foto real pequeña junto al nombre */}
           <div className="mb-5 flex items-center gap-3 md:hidden">
@@ -38,8 +38,9 @@ export default function Hero() {
             Abogado especialista en marcas · Chile
           </p>
 
-          <h1 className="font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.4rem]">
-            Otro puede registrar tu marca y{' '}
+          {/* Escritorio (lg+): 2 líneas parejas, "Otro puede registrar tu marca / y dejarte sin ella." El móvil no cambia. */}
+          <h1 className="font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[clamp(2.2rem,3.9vw,2.85rem)] lg:[text-wrap:balance]">
+            Otro puede registrar tu marca <br className="hidden lg:block" />y{' '}
             <span className="relative inline-block whitespace-nowrap">
               dejarte sin ella
               <svg
@@ -62,10 +63,10 @@ export default function Hero() {
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             {/* id usado por StickyWhatsApp para saber cuándo mostrar la barra/burbuja */}
-            <div id="hero-cta" className="flex flex-col sm:block">
+            <div id="hero-cta" className="flex flex-col sm:block sm:shrink-0">
               <WaButton
                 origin="hero"
-                className="btn-wa inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-brand-deep px-7 text-lg font-semibold text-white shadow-[0_12px_28px_-12px_rgba(19,102,214,0.6)] hover:bg-brand-darker"
+                className="btn-wa inline-flex min-h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-lg bg-brand-deep px-7 text-lg font-semibold text-white shadow-[0_12px_28px_-12px_rgba(19,102,214,0.6)] hover:bg-brand-darker"
               >
                 <WaIcon />
                 Escríbeme MARCA
@@ -121,7 +122,7 @@ export default function Hero() {
               <p className="text-xs text-white/80">Abogado especialista en marcas</p>
             </div>
           </div>
-          <HeroMarkea className="absolute -left-12 bottom-6 w-[200px]" />
+          <HeroMarkea className="absolute -left-12 bottom-4 w-[200px] lg:-left-20 lg:w-[190px]" />
         </div>
       </div>
     </section>
