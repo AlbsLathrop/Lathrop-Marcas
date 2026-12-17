@@ -59,7 +59,7 @@ export default function Hero() {
             Yo reviso, presento y defiendo tu marca ante el INAPI. Tú sigues vendiendo.
           </p>
 
-          <p className="mt-4 text-base font-semibold text-brand-deep md:text-lg">Usarlo no te hace dueño. Registrarlo, sí.</p>
+          <p className="mt-4 text-base font-semibold text-brand-deep md:text-lg">Usarla no te hace dueño. Registrarla, sí.</p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             {/* id usado por StickyWhatsApp para saber cuándo mostrar la barra/burbuja */}
