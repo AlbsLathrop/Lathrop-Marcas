@@ -25,7 +25,7 @@ export default function CTAFinal() {
 
         <div className="rounded-2xl bg-white p-6 text-ink shadow-xl md:p-8">
           <h3 className="font-display text-xl font-bold">¿No usas WhatsApp?</h3>
-          <p className="mb-5 mt-1 text-[15px] text-graphite">Déjame tus datos y te escribo yo.</p>
+          <p className="mb-5 mt-1 text-[15px] text-graphite">Déjame tus datos y te contacto.</p>
           <LeadForm />
         </div>
       </div>

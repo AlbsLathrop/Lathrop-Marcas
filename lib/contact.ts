@@ -21,6 +21,8 @@ export const WHATSAPP_MESSAGES = {
   sobreMi: 'Hola Alberto, quiero que veas mi marca.',
   barraMovil: 'Hola Alberto, MARCA. Quiero saber qué necesita mi marca.',
   flotante: 'Hola Alberto, MARCA. Quiero proteger mi nombre.',
+  heroMarkea: 'Hola Alberto, quiero saber si hay marcas parecidas a la mía.',
+  footer: 'Hola Alberto, quiero consultarte por mi marca.',
 } as const;
 
 export type WhatsAppOrigin = keyof typeof WHATSAPP_MESSAGES;
@@ -28,3 +30,8 @@ export type WhatsAppOrigin = keyof typeof WHATSAPP_MESSAGES;
 export function whatsappLink(origin: WhatsAppOrigin): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGES[origin])}`;
 }
+
+// Otros canales (footer). El correo es el que ya figura en la política de privacidad.
+export const CONTACT_EMAIL = 'alathrop@abogapymes.cl';
+// Pendiente: URL del Instagram de Lathrop Marcas. Mientras esté vacío, el footer no muestra el enlace.
+export const INSTAGRAM_URL = '';

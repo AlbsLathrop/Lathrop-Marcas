@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 import Reveal from './Reveal'
+import RiskSegment from './RiskSegment'
 import WaButton, { WaIcon } from './WaButton'
 
 const noProtege = [
@@ -9,69 +11,45 @@ const noProtege = [
   'Tus años vendiendo con ese nombre',
 ]
 
-type Riesgo = { title: string; description: string }
+const icon = (d: ReactNode) => (
+  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d}
+  </svg>
+)
 
-const generales: Riesgo[] = [
+// Textos aprobados por Alberto, acortados a su primera oración para caber en 2 líneas.
+const generales: { title: string; description: string; icon: ReactNode }[] = [
   {
     title: 'Te pueden obligar a cambiar el nombre',
-    description:
-      'Si otro lo registra antes, queda en la posición fuerte y puede exigirte que dejes de usarlo. Defenderte por uso previo es posible, pero tienes que probarlo y actuar a tiempo.',
+    description: 'Si otro lo registra antes, queda en la posición fuerte y puede exigirte que dejes de usarlo.',
+    icon: icon(
+      <>
+        <path d="M4 7h13l-3-3" />
+        <path d="M20 17H7l3 3" />
+      </>
+    ),
   },
   {
     title: 'Pierdes lo que invertiste',
-    description:
-      'Cambiar de nombre es rehacer letrero, packaging, redes y anuncios. Todo lo que gastaste apuntando a ese nombre se pierde.',
+    description: 'Cambiar de nombre es rehacer letrero, packaging, redes y anuncios.',
+    icon: icon(
+      <>
+        <path d="M3 7l6 6 4-4 8 8" />
+        <path d="M21 11v6h-6" />
+      </>
+    ),
   },
   {
     title: 'No puedes frenar a quien te copia',
-    description:
-      'Sin registro, frenar a quien usa tu nombre o uno parecido es lento, caro y difícil de probar. Con registro, tienes cómo actuar.',
+    description: 'Sin registro, frenar a quien usa tu nombre o uno parecido es lento, caro y difícil de probar.',
+    icon: icon(
+      <>
+        <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
+        <path d="M4 4l16 16" />
+      </>
+    ),
   },
 ]
-
-const servicios: Riesgo[] = [
-  {
-    title: 'Otro abre con tu mismo nombre',
-    description: 'Y se cuelga de la reputación que te costó años construir. En servicios, el nombre es el activo.',
-  },
-  {
-    title: 'Tu nombre está en todas partes',
-    description: 'Señalética, uniformes, boletas, contratos, Instagram y web. Cambiarlo es empezar de nuevo.',
-  },
-]
-
-const productos: Riesgo[] = [
-  {
-    title: 'Sin Tienda Oficial en Mercado Libre',
-    description: 'Mercado Libre pide la marca para abrir Tienda Oficial. Sin ella, ese canal te queda cerrado.',
-  },
-  {
-    title: 'Inventario y packaging en riesgo',
-    description: 'Etiquetas, envases y stock con un nombre que no es tuyo. Si tienes que cambiarlo, las ventas lo sienten.',
-  },
-]
-
-function Card({ r }: { r: Riesgo }) {
-  return (
-    <div className="card-lift h-full rounded-xl border border-white/10 bg-white/[0.04] p-6">
-      <h3 className="font-display text-lg font-bold leading-snug text-white">{r.title}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-white/75">{r.description}</p>
-    </div>
-  )
-}
-
-function Grupo({ titulo, items }: { titulo: string; items: Riesgo[] }) {
-  return (
-    <div>
-      <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">{titulo}</p>
-      <div className="grid gap-4">
-        {items.map((r) => (
-          <Card key={r.title} r={r} />
-        ))}
-      </div>
-    </div>
-  )
-}
 
 export default function Risk() {
   return (
@@ -81,7 +59,7 @@ export default function Risk() {
           <div>
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">El riesgo</p>
             <h2 id="riesgo-titulo" className="font-display text-3xl font-bold leading-tight md:text-5xl">
-              Esto <span className="text-brass">NO</span> protege tu marca
+              Esto <span className="text-brand">NO</span> protege tu marca
             </h2>
             <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/75">
               Quien ya usaba una marca puede oponerse a que otro la registre, pero tiene que probar ese uso y reclamar a tiempo. Es más
@@ -90,7 +68,7 @@ export default function Risk() {
           </div>
           <ul className="space-y-3 self-center">
             {noProtege.map((item) => (
-              <li key={item} className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-base text-white/90">
+              <li key={item} className="card-dark flex items-center gap-3 px-4 py-3 text-base text-white/90">
                 <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0 text-[#F08A8A]" aria-hidden="true">
                   <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
                 </svg>
@@ -104,14 +82,17 @@ export default function Risk() {
           <h3 className="mb-6 font-display text-2xl font-bold md:text-3xl">Lo que te puede pasar</h3>
           <div className="grid gap-4 md:grid-cols-3">
             {generales.map((r) => (
-              <Card key={r.title} r={r} />
+              <div key={r.title} className="card-dark card-lift p-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/15 text-brand-light">{r.icon}</span>
+                <h4 className="mt-4 font-display text-lg font-bold leading-snug">{r.title}</h4>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-white/75">{r.description}</p>
+              </div>
             ))}
           </div>
         </Reveal>
 
-        <Reveal className="mt-10 grid gap-8 md:grid-cols-2">
-          <Grupo titulo="Si ofreces servicios" items={servicios} />
-          <Grupo titulo="Si vendes productos" items={productos} />
+        <Reveal className="mt-10">
+          <RiskSegment />
         </Reveal>
 
         <div className="mt-12 flex flex-col items-start gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">

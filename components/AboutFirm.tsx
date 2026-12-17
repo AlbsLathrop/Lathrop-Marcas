@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { PHOTOS } from '@/lib/photos'
 import Reveal from './Reveal'
 import WaButton, { WaIcon } from './WaButton'
 
@@ -7,25 +8,22 @@ export default function AboutFirm() {
     <section className="bg-bone py-16 md:py-24" aria-labelledby="sobre-mi-titulo">
       <Reveal className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-8">
         <div className="relative mx-auto w-full max-w-[340px]">
-          <div className="relative aspect-[750/982] overflow-hidden rounded-2xl bg-[#E2E3E4]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#E2E3E4] shadow-[0_30px_60px_-30px_rgba(11,26,47,0.45)]">
             <Image
-              src="/images/alberto-retrato.jpg"
+              src={PHOTOS.sobreMi.src}
               alt="Alberto Lathrop, abogado especialista en marcas"
               fill
               sizes="(min-width: 768px) 340px, 90vw"
               className="object-cover"
+              style={{ objectPosition: PHOTOS.sobreMi.focus }}
             />
-          </div>
-          <div className="absolute -bottom-5 right-4 rounded-xl bg-ink px-4 py-3 text-white shadow-lg">
-            <p className="font-display text-xl font-bold">+300</p>
-            <p className="text-xs text-white/75">marcas asesoradas</p>
           </div>
         </div>
 
         <div>
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-deep">Sobre mí</p>
           <h2 id="sobre-mi-titulo" className="font-display text-3xl font-bold leading-tight text-ink md:text-5xl">
-            Vas a hablar conmigo, no con un asistente.
+            Tu caso lo llevo yo, de principio a fin.
           </h2>
           <div className="mt-5 space-y-4 text-lg leading-relaxed text-graphite">
             <p>

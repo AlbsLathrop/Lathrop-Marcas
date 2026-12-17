@@ -245,7 +245,7 @@
   display: block;
   margin-bottom: 16px;
   fill: none;
-  stroke: #C6A15B;
+  stroke: #1980F6;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -620,14 +620,27 @@
   }
 }
 
-/* Tarjetas: leve elevación y borde azul de marca al hover */
+/* Tarjetas: mismo radio, borde y sombra en toda la página */
+.card {
+  border-radius: 1rem;
+  border: 1px solid #e6e9ee;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 26, 47, 0.04), 0 10px 28px -18px rgba(11, 26, 47, 0.22);
+}
+.card-dark {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.5);
+}
+/* Hover suave: 2 px de elevación y borde azul */
 .card-lift {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .card-lift:hover {
-  transform: translateY(-3px);
-  border-color: #1980F6;
-  box-shadow: 0 14px 32px -18px rgba(11, 26, 47, 0.35);
+  transform: translateY(-2px);
+  border-color: #1980f6;
+  box-shadow: 0 1px 2px rgba(11, 26, 47, 0.05), 0 16px 32px -18px rgba(19, 102, 214, 0.35);
 }
 
 /* Logos de clientes: gris que pasa a color al hover */
@@ -710,5 +723,102 @@
   .underline-draw path {
     animation: none;
     stroke-dashoffset: 0;
+  }
+}
+
+/* Foco visible al navegar con teclado */
+:focus-visible {
+  outline: 2px solid #1980f6;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.bg-ink :focus-visible,
+.grid-lines-dark :focus-visible {
+  outline-color: #5aa2f8;
+}
+
+/* Cinta de logos: máscara + color, para que todos tengan el mismo gris */
+.logo-mask {
+  display: block;
+  width: calc(var(--w) * var(--s, 1) * 1px);
+  height: calc(var(--h) * var(--s, 1) * 1px);
+  background-color: #8a94a3;
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+  transition: background-color 0.25s ease;
+}
+.logo-mask:hover {
+  background-color: #1980f6;
+}
+@media (min-width: 768px) {
+  .marquee {
+    --s: 1.25;
+  }
+}
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--dur, 48s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Barras que crecen al entrar en pantalla (dentro de .reveal) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .grow-y {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible .grow-y {
+    transform: none;
+  }
+}
+
+/* Tarjeta Markea del hero: cursor de la búsqueda */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: #1980f6;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.risk-bar {
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+  .caret {
+    animation: none;
+  }
+  .risk-bar {
+    transition: none;
   }
 }

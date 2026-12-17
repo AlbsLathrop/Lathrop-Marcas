@@ -14,33 +14,35 @@ export default function VideoCards() {
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3 md:gap-5">
         {videos.map((v) => (
           <button
             key={v.videoId}
             onClick={() => setVideoId(v.videoId)}
-            className="card-lift group overflow-hidden rounded-xl border border-bone-line bg-white text-left"
+            className="card card-lift group overflow-hidden text-left"
             aria-label={`Ver testimonio en video de ${v.name}`}
           >
-            <div className="relative aspect-video bg-ink">
+            <div className="relative aspect-[9/14] overflow-hidden bg-ink">
+              {/* Miniatura vertical (oar2) del Short */}
               <Image
-                src={`https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`}
+                src={`https://i.ytimg.com/vi/${v.videoId}/oar2.jpg`}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 360px, 100vw"
-                className="object-cover grayscale transition duration-300 group-hover:grayscale-0"
+                sizes="(min-width: 768px) 300px, 50vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
               />
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-lg transition group-hover:scale-105">
-                  <span className="ml-1 h-0 w-0 border-y-[8px] border-l-[13px] border-y-transparent border-l-ink" />
+              <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" aria-hidden="true" />
+              <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg ring-4 ring-white/30 transition duration-300 group-hover:scale-110 group-hover:bg-brand motion-reduce:transition-none">
+                  <span className="ml-1 h-0 w-0 border-y-[9px] border-l-[15px] border-y-transparent border-l-ink transition-colors group-hover:border-l-white" />
                 </span>
               </span>
+              <span className="absolute bottom-3 left-3 right-3 text-white">
+                <span className="block font-display text-lg font-bold">{v.name}</span>
+                <span className="block text-xs text-white/80">{v.tag}</span>
+              </span>
             </div>
-            <div className="p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">{v.tag}</p>
-              <p className="mt-1 font-display text-lg font-bold text-ink">{v.name}</p>
-              <p className="mt-1 text-sm text-graphite">{v.description}</p>
-            </div>
+            <p className="p-4 text-sm text-graphite">{v.description}</p>
           </button>
         ))}
       </div>

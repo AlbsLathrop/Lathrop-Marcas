@@ -11,7 +11,7 @@ export default function FAQ() {
           <h2 id="faq-titulo" className="font-display text-3xl font-bold leading-tight text-ink md:text-5xl">
             Lo que me preguntan antes de escribirme.
           </h2>
-          <p className="mt-5 text-lg text-graphite">¿Tu duda no está acá? Escríbeme y te respondo yo.</p>
+          <p className="mt-5 text-lg text-graphite">¿Tu duda no está acá? Escríbeme y lo vemos.</p>
           <WaButton
             origin="faq"
             className="btn-wa mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 font-semibold text-white hover:bg-brand-darker"

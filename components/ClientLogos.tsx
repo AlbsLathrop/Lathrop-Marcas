@@ -1,50 +1,62 @@
-import Image from 'next/image'
+import type { CSSProperties } from 'react'
+import { clientLogos } from '@/lib/client-logos'
 
-// Los 19 logos de clientes. Todos visibles en cada vista (grilla, sin carrusel).
-const logos = [
-  { name: 'D Joyas', file: 'djoyas.png', w: 415 },
-  { name: 'StartHunt', file: 'starthunt.png', w: 120 },
-  { name: 'Mac Golf', file: 'macgolf.png', w: 285 },
-  { name: 'PKI', file: 'pki.png', w: 280 },
-  { name: 'Cherry Boom', file: 'cherryboom.png', w: 132 },
-  { name: 'La Raya', file: 'laraya.png', w: 109 },
-  { name: 'Tierras de San Clemente', file: 'tierrasdesanclemente.png', w: 569 },
-  { name: 'Tutum', file: 'tutum.png', w: 72 },
-  { name: 'Casa Torreón', file: 'casatorreon.png', w: 240 },
-  { name: 'Ruta Outdoor', file: 'rutaoutdoor.png', w: 319 },
-  { name: 'BAGZ', file: 'bagz.png', w: 386 },
-  { name: '572', file: '572.png', w: 217 },
-  { name: 'Rocas del Tabo', file: 'rocasdeltabo.png', w: 278 },
-  { name: 'Mirador del Tabo', file: 'miradordeltabo.png', w: 208 },
-  { name: 'Pre Senior', file: 'presenior.png', w: 307 },
-  { name: 'Identiglass', file: 'identiglass.png', w: 275 },
-  { name: 'Sour and Soul', file: 'sourandsoul.png', w: 685 },
-  { name: 'Tierra Magna', file: 'tierramagna.png', w: 120 },
-  { name: 'Time 2 Clean', file: 'time2clean.png', w: 156 },
-]
+// Los 19 logos de clientes, sin sacar ni cambiar ninguno.
+// Se dibujan como máscara (logos/mono/) para que todos tengan el mismo gris y peso visual; al hover pasan al azul de marca.
+type Logo = (typeof clientLogos)[number]
+
+const filas: Logo[][] = [clientLogos.slice(0, 10), clientLogos.slice(10)]
+
+function LogoMark({ logo, hidden = false }: { logo: Logo; hidden?: boolean }) {
+  const style = {
+    '--w': logo.w,
+    '--h': logo.h,
+    '--src': `url(/images/logos/mono/${logo.file})`,
+  } as CSSProperties
+  return (
+    <span
+      role={hidden ? undefined : 'img'}
+      aria-label={hidden ? undefined : logo.name}
+      aria-hidden={hidden || undefined}
+      title={hidden ? undefined : logo.name}
+      className="logo-mask"
+      style={style}
+    />
+  )
+}
 
 export default function ClientLogos() {
   return (
     <section className="border-y border-bone-line bg-white py-10 md:py-14" aria-labelledby="logos-titulo">
       <div className="mx-auto max-w-6xl px-4 md:px-8">
-        <p id="logos-titulo" className="mb-7 text-center font-mono text-xs uppercase tracking-[0.16em] text-brand-deep">
+        <p id="logos-titulo" className="mb-8 text-center font-mono text-xs uppercase tracking-[0.16em] text-brand-deep">
           Marcas que ya protegieron su nombre conmigo
         </p>
-        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-5 md:gap-x-10 md:gap-y-7">
-          {logos.map((logo) => (
-            <li key={logo.file} className="flex h-9 items-center md:h-11">
-              <Image
-                src={`/images/logos/${logo.file}`}
-                alt={logo.name}
-                width={logo.w}
-                height={120}
-                sizes="160px"
-                className="logo-gray h-full w-auto max-w-[120px] object-contain md:max-w-[150px]"
-              />
-            </li>
-          ))}
-        </ul>
       </div>
+
+      {/* Cinta continua: 2 filas en sentidos opuestos, se pausa al hover */}
+      <div className="marquee space-y-6 motion-reduce:hidden md:space-y-8">
+        {filas.map((fila, i) => (
+          <div key={i} className="overflow-hidden">
+            <ul className={`marquee-track ${i === 1 ? 'reverse' : ''}`} style={{ '--dur': i === 0 ? '52s' : '46s' } as CSSProperties}>
+              {[...fila, ...fila].map((logo, j) => (
+                <li key={`${logo.file}-${j}`} className="flex h-16 shrink-0 items-center px-6 md:px-9">
+                  <LogoMark logo={logo} hidden={j >= fila.length} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      {/* Sin animación: grilla estática con los 19 */}
+      <ul className="mx-auto hidden max-w-6xl grid-cols-3 place-items-center gap-x-6 gap-y-6 px-4 motion-reduce:grid sm:grid-cols-4 md:grid-cols-5 md:px-8 lg:grid-cols-7">
+        {clientLogos.map((logo) => (
+          <li key={logo.file} className="flex h-16 items-center">
+            <LogoMark logo={logo} />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

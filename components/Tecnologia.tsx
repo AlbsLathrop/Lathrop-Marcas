@@ -3,9 +3,9 @@ import WaButton, { WaIcon } from './WaButton'
 
 // Maqueta ilustrativa de Markea: marcas inventadas. No enlaza ni incrusta el software real.
 const resultados = [
-  { marca: 'LUMEA', clase: '25', riesgo: 'Alto', pct: 82, tono: 'bg-[#C2564B]' },
-  { marca: 'LUNA BELLA', clase: '25', riesgo: 'Medio', pct: 54, tono: 'bg-brass' },
-  { marca: 'ALUMA STUDIO', clase: '35', riesgo: 'Bajo', pct: 31, tono: 'bg-brand' },
+  { marca: 'LUMEA', clase: '25', riesgo: 'Alto', pct: 82, tono: 'bg-[#E5675F]' },
+  { marca: 'LUNA BELLA', clase: '25', riesgo: 'Medio', pct: 54, tono: 'bg-brand' },
+  { marca: 'ALUMA STUDIO', clase: '35', riesgo: 'Bajo', pct: 31, tono: 'bg-[#8A94A3]' },
 ]
 
 const puntos = [
@@ -17,12 +17,14 @@ const puntos = [
 function Maqueta() {
   return (
     <figure className="relative">
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F2240] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
+      {/* Brillo azul sutil detrás de la maqueta */}
+      <div aria-hidden="true" className="pointer-events-none absolute -inset-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(25,128,246,0.32),transparent)] blur-2xl" />
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0F2240] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
         <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
           <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="ml-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">Markea</span>
+          <span className="ml-3 text-xs font-semibold text-white/70">Markea</span>
         </div>
         <div className="p-5">
           <div className="flex items-center gap-3 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3">
@@ -31,15 +33,15 @@ function Maqueta() {
               <path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <span className="font-mono text-sm text-white">LUMA</span>
-            <span className="ml-auto rounded bg-white/10 px-2 py-0.5 font-mono text-[11px] text-white/75">Clase 25</span>
+            <span className="ml-auto rounded bg-white/10 px-2 py-0.5 text-[11px] text-white/75">Clase 25</span>
           </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">Marcas parecidas</p>
+          <p className="mt-4 text-xs font-semibold text-white/70">3 marcas parecidas</p>
           <ul className="mt-2 space-y-2">
             {resultados.map((r) => (
               <li key={r.marca} className="rounded-lg bg-white/[0.04] px-4 py-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-semibold text-white">{r.marca}</span>
-                  <span className="font-mono text-[11px] text-white/70">
+                  <span className="text-[11px] text-white/70">
                     Clase {r.clase} · Riesgo {r.riesgo}
                   </span>
                 </div>
@@ -50,12 +52,12 @@ function Maqueta() {
             ))}
           </ul>
           <div className="mt-4 rounded-lg border border-white/10 px-4 py-3 text-sm text-white/75">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-light">Jurisprudencia</span>
+            <span className="text-xs font-semibold text-brand-light">Jurisprudencia</span>
             <p className="mt-1">3 resoluciones del INAPI y del TDPI con marcas similares en esta clase.</p>
           </div>
         </div>
       </div>
-      <figcaption className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
+      <figcaption className="relative mt-3 text-center text-xs text-white/70">
         Vista ilustrativa · marcas inventadas
       </figcaption>
     </figure>
@@ -64,7 +66,7 @@ function Maqueta() {
 
 export default function Tecnologia() {
   return (
-    <section className="bg-ink py-16 text-white md:py-24" aria-labelledby="tecnologia-titulo">
+    <section id="tecnologia" className="scroll-mt-20 overflow-hidden bg-ink py-16 text-white md:py-24" aria-labelledby="tecnologia-titulo">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2 md:gap-16 md:px-8">
         <Reveal>
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">Tecnología</p>

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Reveal from './Reveal'
+import ReviewsCarousel from './ReviewsCarousel'
 import VideoCards from './VideoCards'
 import WaButton, { WaIcon } from './WaButton'
 
@@ -10,7 +11,7 @@ const casos = [
     name: 'Gonzalo Correa · Ruta Outdoor',
     logo: { file: 'rutaoutdoor.png', w: 319 },
     description:
-      'Llegó después de que otra abogada le cobrara barato, lo dejara sin seguimiento a los tres meses y el INAPI rechazara su marca por similitud con otra. Tomé el caso, apelé ante el TDPI y di vuelta el fallo.',
+      'El INAPI rechazó su marca por similitud con otra. Apelé ante el TDPI y se revirtió el rechazo.',
     result: 'Su marca quedó registrada.',
   },
   {
@@ -59,9 +60,9 @@ export default function Resultados() {
 
         <Reveal className="mt-10 grid gap-4 md:grid-cols-3">
           {casos.map((c) => (
-            <article key={c.name} className="card-lift flex flex-col rounded-xl border border-bone-line bg-white p-6">
+            <article key={c.name} className="card card-lift flex flex-col p-6">
               <div className="flex min-h-10 items-center justify-between gap-3">
-                <span className="rounded border border-bone-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-brand-deep">
+                <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand-deep">
                   {c.tag}
                 </span>
                 {c.logo && (
@@ -71,7 +72,7 @@ export default function Resultados() {
                     width={c.logo.w}
                     height={120}
                     sizes="100px"
-                    className="logo-gray h-8 w-auto"
+                    className="h-8 w-auto opacity-70"
                   />
                 )}
               </div>
@@ -85,38 +86,19 @@ export default function Resultados() {
           ))}
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
-          <Reveal className="min-w-0">
-            <h3 className="mb-5 font-display text-xl font-bold text-ink md:text-2xl">Lo cuentan ellos</h3>
+        <Reveal className="mt-16 grid grid-cols-1 items-center gap-8 md:grid-cols-[0.75fr_1.25fr] md:gap-12">
+          <div>
+            <h3 className="font-display text-2xl font-bold text-ink md:text-4xl">Lo cuentan ellos.</h3>
+            <p className="mt-3 text-lg text-graphite">Dos clientes cuentan cómo protegieron su marca.</p>
+          </div>
+          <div className="min-w-0">
             <VideoCards />
-          </Reveal>
+          </div>
+        </Reveal>
 
-          <Reveal className="min-w-0">
-            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-display text-xl font-bold text-ink md:text-2xl">Reseñas en Google</h3>
-              <a
-                href="https://maps.app.goo.gl/5JEzPc6exAVvHPUTA"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-brand-deep underline-offset-4 hover:underline"
-              >
-                4.8/5 · 17 reseñas →
-              </a>
-            </div>
-            <ul className="snap-row -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:overflow-visible md:px-0">
-              {resenas.map((r) => (
-                <li key={r.name} className="w-[85%] flex-shrink-0 snap-start rounded-xl border border-bone-line bg-white p-5 md:w-auto">
-                  <p className="tracking-[0.12em] text-[#B7862F]" aria-label="5 de 5 estrellas">
-                    ★★★★★
-                  </p>
-                  <blockquote className="mt-2 text-[15px] leading-relaxed text-ink">«{r.text}»</blockquote>
-                  <p className="mt-3 text-sm font-semibold text-ink">{r.name}</p>
-                  <p className="text-xs text-graphite">Reseña en Google</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+        <Reveal className="mt-16 min-w-0">
+          <ReviewsCarousel resenas={resenas} />
+        </Reveal>
 
         <div className="mt-12 flex justify-center">
           <WaButton

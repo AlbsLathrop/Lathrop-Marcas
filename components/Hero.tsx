@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import { PHOTOS } from '@/lib/photos'
+import HeroMarkea from './HeroMarkea'
 import WaButton, { WaIcon } from './WaButton'
 
 const Stars = () => (
@@ -8,21 +10,23 @@ const Stars = () => (
 )
 
 export default function Hero() {
+  const foto = PHOTOS.hero
   return (
     <section className="relative overflow-hidden bg-bone">
       <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 pb-12 pt-6 md:grid-cols-[1.2fr_0.8fr] md:gap-14 md:px-8 md:pb-24 md:pt-16">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 pb-12 pt-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14 md:px-8 md:pb-24 md:pt-16">
         <div>
           {/* Móvil: foto real pequeña junto al nombre */}
           <div className="mb-5 flex items-center gap-3 md:hidden">
             <Image
-              src="/images/alberto-lathrop.jpg"
+              src={foto.src}
               alt="Alberto Lathrop"
               width={96}
               height={96}
               sizes="48px"
-              className="h-12 w-12 rounded-full object-cover object-[center_28%] ring-2 ring-white"
+              className="h-12 w-12 rounded-full object-cover ring-2 ring-white"
+              style={{ objectPosition: foto.focus }}
             />
             <p className="text-sm leading-tight text-graphite">
               <b className="block font-semibold text-ink">Alberto Lathrop</b>
@@ -54,9 +58,7 @@ export default function Hero() {
             Yo reviso, presento y defiendo tu marca ante el INAPI. Tú sigues vendiendo.
           </p>
 
-          <p className="mt-4 text-base font-semibold text-brand-deep md:text-lg">
-            Usarlo no te hace dueño. Registrarlo, sí.
-          </p>
+          <p className="mt-4 text-base font-semibold text-brand-deep md:text-lg">Usarlo no te hace dueño. Registrarlo, sí.</p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             {/* id usado por StickyWhatsApp para saber cuándo mostrar la barra/burbuja */}
@@ -76,14 +78,9 @@ export default function Hero() {
           </div>
 
           {/* Prueba social, visible sin hacer scroll */}
-          <ul className="mt-8 grid grid-cols-3 gap-3 border-t border-bone-line pt-5 text-sm text-graphite md:max-w-xl">
+          <ul className="mt-8 grid grid-cols-[0.9fr_0.9fr_1.2fr] gap-3 border-t border-bone-line pt-5 text-sm text-graphite md:max-w-xl">
             <li>
-              <a
-                href="https://maps.app.goo.gl/5JEzPc6exAVvHPUTA"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
+              <a href="https://maps.app.goo.gl/5JEzPc6exAVvHPUTA" target="_blank" rel="noopener noreferrer" className="group block rounded-md">
                 <span className="block font-display text-xl font-bold text-ink md:text-2xl">4.8/5</span>
                 <Stars />
                 <span className="block text-xs group-hover:text-ink">Google · 17 reseñas</span>
@@ -94,34 +91,37 @@ export default function Hero() {
               <span className="block text-xs leading-snug">marcas asesoradas</span>
             </li>
             <li>
-              <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-brand-deep">Software propio</span>
-              <span className="block font-display text-xl font-bold text-ink md:text-2xl">Markea</span>
+              <a href="#tecnologia" className="group block rounded-md">
+                <span className="block font-display text-lg font-bold leading-tight text-ink group-hover:text-brand-deep md:text-xl">
+                  Software propio · <span className="whitespace-nowrap">Markea <span aria-hidden="true" className="text-brand">↓</span></span>
+                </span>
+                <span className="mt-0.5 block text-xs text-graphite group-hover:text-ink">Ver cómo funciona</span>
+              </a>
             </li>
           </ul>
+
+          {/* Móvil: la tarjeta de Markea va bajo los stats */}
+          <HeroMarkea className="mx-auto mt-8 w-full max-w-[300px] md:hidden" />
         </div>
 
-        {/* Escritorio: retrato */}
+        {/* Escritorio: retrato + tarjeta de Markea encima */}
         <div className="relative hidden md:block">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-2xl bg-ink shadow-[0_30px_60px_-30px_rgba(11,26,47,0.6)]">
             <Image
-              src="/images/alberto-lathrop.jpg"
+              src={foto.src}
               alt="Alberto Lathrop, abogado especialista en marcas"
               fill
               priority
               sizes="(min-width: 768px) 400px, 1px"
-              className="object-cover object-[center_25%]"
+              className="object-cover"
+              style={{ objectPosition: foto.focus }}
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent px-6 pb-5 pt-16 text-white">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent px-6 pb-5 pt-16 text-right text-white">
               <p className="font-display text-lg font-bold">Alberto Lathrop</p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/75">
-                Abogado especialista en marcas
-              </p>
+              <p className="text-xs text-white/80">Abogado especialista en marcas</p>
             </div>
           </div>
-          <div className="absolute -left-6 top-10 rounded-xl border border-bone-line bg-white px-4 py-3 shadow-lg">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Mismo abogado</p>
-            <p className="text-sm font-semibold text-ink">de principio a fin</p>
-          </div>
+          <HeroMarkea className="absolute -left-12 bottom-6 w-[200px]" />
         </div>
       </div>
     </section>

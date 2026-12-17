@@ -22,8 +22,6 @@ const config: Config = {
         bone: '#FAFBFC',
         'bone-line': '#E5E7EB',
         graphite: '#3A4553',
-        gold: '#B08D4F',
-        brass: '#C6A15B',
         'slate-200': '#E5E7EB',
       },
       fontFamily: {

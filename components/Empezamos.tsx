@@ -37,7 +37,7 @@ export default function Empezamos() {
 
         <Reveal className="mt-10 grid gap-4 md:grid-cols-2">
           {pasos.map((p) => (
-            <div key={p.num} className="card-lift flex flex-col rounded-xl border border-bone-line bg-bone p-6 md:p-8">
+            <div key={p.num} className="card card-lift flex flex-col p-6 md:p-8">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-lg font-bold text-white">
                 {p.num}
               </span>
@@ -62,10 +62,16 @@ export default function Empezamos() {
         </p>
 
         {/* Garantía: redacción aprobada por Alberto */}
-        <Reveal className="mt-8 overflow-hidden rounded-2xl bg-ink text-white">
+        <Reveal className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-ink text-white shadow-[0_10px_28px_-18px_rgba(0,0,0,0.5)]">
           <div className="grid gap-6 p-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:p-10">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-brass">Garantía de segundo intento</p>
+              <p className="inline-flex items-center gap-2 rounded-full bg-brand/15 px-3 py-1 text-sm font-semibold text-brand-light">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+                Garantía de segundo intento
+              </p>
               <p className="mt-3 font-display text-2xl font-bold leading-snug md:text-3xl">
                 Si el INAPI rechaza y volvemos a presentar, no pagas honorarios de nuevo.
               </p>
