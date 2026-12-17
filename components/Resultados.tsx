@@ -51,7 +51,7 @@ export default function Resultados() {
     <section className="bg-bone py-16 md:py-24" aria-labelledby="resultados-titulo">
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <Reveal className="max-w-3xl">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-azure-deep">Resultados reales</p>
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-deep">Resultados reales</p>
           <h2 id="resultados-titulo" className="font-display text-3xl font-bold leading-tight text-ink md:text-5xl">
             Negocios que ya operaban y resolvieron su marca.
           </h2>
@@ -61,7 +61,7 @@ export default function Resultados() {
           {casos.map((c) => (
             <article key={c.name} className="card-lift flex flex-col rounded-xl border border-bone-line bg-white p-6">
               <div className="flex min-h-10 items-center justify-between gap-3">
-                <span className="rounded border border-bone-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-azure-deep">
+                <span className="rounded border border-bone-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-brand-deep">
                   {c.tag}
                 </span>
                 {c.logo && (
@@ -78,7 +78,7 @@ export default function Resultados() {
               <h3 className="mt-4 font-display text-lg font-bold text-ink">{c.name}</h3>
               <p className="mt-2 flex-1 text-[15px] leading-relaxed text-graphite">{c.description}</p>
               <p className="mt-5 flex items-center gap-2.5 border-t border-bone-line pt-4 font-semibold text-ink">
-                <span className="h-2 w-2 flex-shrink-0 rounded-full bg-azure" aria-hidden="true" />
+                <span className="h-2 w-2 flex-shrink-0 rounded-full bg-brand" aria-hidden="true" />
                 {c.result}
               </p>
             </article>
@@ -98,7 +98,7 @@ export default function Resultados() {
                 href="https://maps.app.goo.gl/5JEzPc6exAVvHPUTA"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-azure-deep underline-offset-4 hover:underline"
+                className="text-sm font-semibold text-brand-deep underline-offset-4 hover:underline"
               >
                 4.8/5 · 17 reseñas →
               </a>
@@ -121,7 +121,7 @@ export default function Resultados() {
         <div className="mt-12 flex justify-center">
           <WaButton
             origin="resultados"
-            className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-ink px-6 font-semibold text-white hover:bg-azure-deep"
+            className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 font-semibold text-white hover:bg-brand-darker"
           >
             <WaIcon />
             Quiero revisar mi marca

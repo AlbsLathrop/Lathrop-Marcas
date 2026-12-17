@@ -12,9 +12,13 @@ const config: Config = {
         'ink-soft': '#14263D',
         azure: '#4A7BA7',
         'azure-bright': '#4A7BA7',
-        // Variantes con contraste AA para texto: sobre fondo claro y sobre ink
-        'azure-deep': '#2D5A8C',
-        'azure-light': '#9DBFE0',
+        // Azul del logo. Sobre blanco da 3,85:1: solo títulos grandes, íconos y acentos.
+        brand: '#1980F6',
+        // Texto chico sobre blanco y botones con texto blanco (5,4:1, AA)
+        'brand-deep': '#1366D6',
+        'brand-darker': '#0F55B4',
+        // Texto chico sobre ink (6,6:1, AA)
+        'brand-light': '#5AA2F8',
         bone: '#FAFBFC',
         'bone-line': '#E5E7EB',
         graphite: '#3A4553',

@@ -23,7 +23,7 @@ export default function AboutFirm() {
         </div>
 
         <div>
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-azure-deep">Sobre mí</p>
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-deep">Sobre mí</p>
           <h2 id="sobre-mi-titulo" className="font-display text-3xl font-bold leading-tight text-ink md:text-5xl">
             Vas a hablar conmigo, no con un asistente.
           </h2>
@@ -37,7 +37,7 @@ export default function AboutFirm() {
               pyme tenga el mismo cuidado con su marca que una empresa grande.
             </p>
           </div>
-          <blockquote className="mt-6 border-l-2 border-azure pl-5">
+          <blockquote className="mt-6 border-l-2 border-brand pl-5">
             <p className="text-lg italic text-ink">«Registrar una marca sin estrategia de clases es como firmar un contrato sin leerlo.»</p>
           </blockquote>
           <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-bone-line pt-6">
@@ -56,7 +56,7 @@ export default function AboutFirm() {
           </dl>
           <WaButton
             origin="sobreMi"
-            className="btn-wa mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-ink px-6 font-semibold text-white hover:bg-azure-deep"
+            className="btn-wa mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 font-semibold text-white hover:bg-brand-darker"
           >
             <WaIcon />
             Escríbeme

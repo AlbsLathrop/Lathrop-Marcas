@@ -133,6 +133,8 @@ export default function RootLayout({
               '@type': 'LegalService',
               name: 'Lathrop Marcas',
               url: 'https://lathropmarcas.cl',
+              logo: 'https://lathropmarcas.cl/images/lathrop-logo.png',
+              image: 'https://lathropmarcas.cl/images/og.jpg',
               areaServed: {
                 '@type': 'Place',
                 name: 'Chile',

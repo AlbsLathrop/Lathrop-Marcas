@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <div className="flex flex-col gap-6 border-b border-white/10 pb-8 md:flex-row md:items-center md:justify-between">
           <a href="/" className="flex items-center" aria-label="Lathrop Marcas, inicio">
-            <Image src="/images/lathrop-logo-light.png" width={462} height={160} className="h-9 w-auto" alt="Lathrop Marcas" />
+            <Image src="/images/lathrop-logo-light.png" width={1183} height={264} className="h-8 w-auto" alt="Lathrop Marcas" />
           </a>
           <nav className="flex flex-wrap gap-x-6 gap-y-1">
             {links.map((l) => (

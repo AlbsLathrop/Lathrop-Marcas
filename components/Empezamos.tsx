@@ -25,7 +25,7 @@ export default function Empezamos() {
     <section id="como-empezamos" className="bg-white py-16 md:py-24" aria-labelledby="empezamos-titulo">
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <Reveal className="max-w-3xl">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-azure-deep">Cómo empezamos</p>
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-deep">Cómo empezamos</p>
           <h2 id="empezamos-titulo" className="font-display text-3xl font-bold leading-tight text-ink md:text-5xl">
             Dos pasos. Sin sorpresas.
           </h2>
@@ -38,15 +38,15 @@ export default function Empezamos() {
         <Reveal className="mt-10 grid gap-4 md:grid-cols-2">
           {pasos.map((p) => (
             <div key={p.num} className="card-lift flex flex-col rounded-xl border border-bone-line bg-bone p-6 md:p-8">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-display text-lg font-bold text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-lg font-bold text-white">
                 {p.num}
               </span>
               <h3 className="mt-5 font-display text-2xl font-bold text-ink">{p.title}</h3>
-              <p className="mt-1 font-semibold text-azure-deep">{p.lead}</p>
+              <p className="mt-1 font-semibold text-brand-deep">{p.lead}</p>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-graphite">{p.desc}</p>
               <WaButton
                 origin={p.origin}
-                className="btn-wa mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-ink px-5 font-semibold text-ink hover:bg-ink hover:text-white"
+                className="btn-wa mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-brand-deep px-5 font-semibold text-brand-deep hover:bg-brand-deep hover:text-white"
               >
                 {p.cta} →
               </WaButton>
@@ -56,7 +56,7 @@ export default function Empezamos() {
 
         <p className="mt-5 text-[15px] text-graphite">
           Después del registro, puedes mantener la vigilancia de tu marca año a año.{' '}
-          <WaButton origin="vigilanciaAnual" className="inline-flex min-h-12 items-center font-semibold text-azure-deep underline underline-offset-4">
+          <WaButton origin="vigilanciaAnual" className="inline-flex min-h-12 items-center font-semibold text-brand-deep underline underline-offset-4">
             Pregúntame por la vigilancia anual
           </WaButton>
         </p>
@@ -75,7 +75,7 @@ export default function Empezamos() {
             </div>
             <WaButton
               origin="garantia"
-              className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-azure-light"
+              className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-brand-light"
             >
               <WaIcon />
               Empecemos

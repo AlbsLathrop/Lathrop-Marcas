@@ -63,7 +63,7 @@ function Card({ r }: { r: Riesgo }) {
 function Grupo({ titulo, items }: { titulo: string; items: Riesgo[] }) {
   return (
     <div>
-      <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-azure-light">{titulo}</p>
+      <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">{titulo}</p>
       <div className="grid gap-4">
         {items.map((r) => (
           <Card key={r.title} r={r} />
@@ -79,7 +79,7 @@ export default function Risk() {
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <Reveal className="grid gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
           <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-azure-light">El riesgo</p>
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">El riesgo</p>
             <h2 id="riesgo-titulo" className="font-display text-3xl font-bold leading-tight md:text-5xl">
               Esto <span className="text-brass">NO</span> protege tu marca
             </h2>
@@ -118,7 +118,7 @@ export default function Risk() {
           <p className="text-lg font-semibold">¿Usas un nombre que todavía no registras?</p>
           <WaButton
             origin="dolor"
-            className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-azure-light"
+            className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-brand-light"
           >
             <WaIcon />
             Escríbeme y lo revisamos

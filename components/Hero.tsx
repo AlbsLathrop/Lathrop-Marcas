@@ -30,11 +30,11 @@ export default function Hero() {
             </p>
           </div>
 
-          <p className="mb-5 hidden font-mono text-xs uppercase tracking-[0.16em] text-azure-deep md:block">
+          <p className="mb-5 hidden font-mono text-xs uppercase tracking-[0.16em] text-brand-deep md:block">
             Abogado especialista en marcas · Chile
           </p>
 
-          <h1 className="font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.4rem]">
             Otro puede registrar tu marca y{' '}
             <span className="relative inline-block whitespace-nowrap">
               dejarte sin ella
@@ -44,7 +44,7 @@ export default function Hero() {
                 aria-hidden="true"
                 className="underline-draw absolute -bottom-2 left-0 h-2.5 w-full"
               >
-                <path d="M2 6 C 55 2, 165 2, 218 5" stroke="#4A7BA7" strokeWidth="3.5" fill="none" pathLength="1" strokeLinecap="round" />
+                <path d="M2 6 C 55 2, 165 2, 218 5" stroke="#1980F6" strokeWidth="3.5" fill="none" pathLength="1" strokeLinecap="round" />
               </svg>
               <span>.</span>
             </span>
@@ -54,7 +54,7 @@ export default function Hero() {
             Yo reviso, presento y defiendo tu marca ante el INAPI. Tú sigues vendiendo.
           </p>
 
-          <p className="mt-4 text-base font-semibold text-azure-deep md:text-lg">
+          <p className="mt-4 text-base font-semibold text-brand-deep md:text-lg">
             Usarlo no te hace dueño. Registrarlo, sí.
           </p>
 
@@ -63,7 +63,7 @@ export default function Hero() {
             <div id="hero-cta" className="flex flex-col sm:block">
               <WaButton
                 origin="hero"
-                className="btn-wa inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-ink px-7 text-lg font-semibold text-white shadow-[0_12px_28px_-12px_rgba(11,26,47,0.55)] hover:bg-azure-deep"
+                className="btn-wa inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-brand-deep px-7 text-lg font-semibold text-white shadow-[0_12px_28px_-12px_rgba(19,102,214,0.6)] hover:bg-brand-darker"
               >
                 <WaIcon />
                 Escríbeme MARCA
@@ -94,7 +94,7 @@ export default function Hero() {
               <span className="block text-xs leading-snug">marcas asesoradas</span>
             </li>
             <li>
-              <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-azure-deep">Software propio</span>
+              <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-brand-deep">Software propio</span>
               <span className="block font-display text-xl font-bold text-ink md:text-2xl">Markea</span>
             </li>
           </ul>
@@ -119,7 +119,7 @@ export default function Hero() {
             </div>
           </div>
           <div className="absolute -left-6 top-10 rounded-xl border border-bone-line bg-white px-4 py-3 shadow-lg">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-azure-deep">Mismo abogado</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Mismo abogado</p>
             <p className="text-sm font-semibold text-ink">de principio a fin</p>
           </div>
         </div>

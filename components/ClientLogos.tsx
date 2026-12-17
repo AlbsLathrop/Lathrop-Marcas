@@ -27,7 +27,7 @@ export default function ClientLogos() {
   return (
     <section className="border-y border-bone-line bg-white py-10 md:py-14" aria-labelledby="logos-titulo">
       <div className="mx-auto max-w-6xl px-4 md:px-8">
-        <p id="logos-titulo" className="mb-7 text-center font-mono text-xs uppercase tracking-[0.16em] text-azure-deep">
+        <p id="logos-titulo" className="mb-7 text-center font-mono text-xs uppercase tracking-[0.16em] text-brand-deep">
           Marcas que ya protegieron su nombre conmigo
         </p>
         <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-5 md:gap-x-10 md:gap-y-7">

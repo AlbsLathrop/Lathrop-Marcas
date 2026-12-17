@@ -8,17 +8,17 @@ export default function Navbar() {
         <a href="/" className="flex items-center" aria-label="Lathrop Marcas, inicio">
           <Image
             src="/images/lathrop-logo.png"
-            width={462}
-            height={160}
+            width={1183}
+            height={264}
             priority
-            className="h-8 w-auto md:h-9"
+            className="h-7 w-auto md:h-8"
             alt="Lathrop Marcas"
           />
         </a>
 
         <WaButton
           origin="navbar"
-          className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-ink px-4 text-sm font-semibold text-white hover:bg-azure-deep md:px-5 md:text-base"
+          className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-deep px-4 text-sm font-semibold text-white hover:bg-brand-darker md:px-5 md:text-base"
         >
           <WaIcon className="h-4 w-4" />
           Escríbeme MARCA

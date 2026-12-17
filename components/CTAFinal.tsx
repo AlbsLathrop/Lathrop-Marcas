@@ -6,7 +6,7 @@ export default function CTAFinal() {
     <section id="contacto" className="grid-lines-dark bg-ink py-16 text-white md:py-24" aria-labelledby="cierre-titulo">
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:px-8">
         <div className="md:pt-6">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-azure-light">Hablemos</p>
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">Hablemos</p>
           <h2 id="cierre-titulo" className="font-display text-4xl font-bold leading-[1.08] md:text-6xl">
             Escríbeme y te digo qué necesita tu marca.
           </h2>
@@ -15,7 +15,7 @@ export default function CTAFinal() {
           </p>
           <WaButton
             origin="cierre"
-            className="btn-wa mt-8 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-white px-8 text-lg font-semibold text-ink shadow-[0_16px_36px_-16px_rgba(255,255,255,0.45)] hover:bg-azure-light"
+            className="btn-wa mt-8 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-white px-8 text-lg font-semibold text-ink shadow-[0_16px_36px_-16px_rgba(255,255,255,0.45)] hover:bg-brand-light"
           >
             <WaIcon />
             Escríbeme MARCA

@@ -31,7 +31,7 @@ export default function StickyWhatsApp() {
       >
         <WaButton
           origin="barraMovil"
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-ink text-base font-semibold text-white active:bg-azure-deep"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-deep text-base font-semibold text-white active:bg-brand-darker"
         >
           <WaIcon />
           Escríbeme MARCA
@@ -44,7 +44,7 @@ export default function StickyWhatsApp() {
         <WaButton
           origin="flotante"
           ariaLabel="Escríbeme por WhatsApp"
-          className="btn-wa flex h-14 w-14 items-center justify-center rounded-full bg-azure-deep text-white shadow-[0_12px_30px_-10px_rgba(11,26,47,0.6)] ring-2 ring-white/70 hover:bg-ink"
+          className="btn-wa flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_12px_30px_-10px_rgba(11,26,47,0.6)] ring-2 ring-white/70 hover:bg-brand-deep"
         >
           <WaIcon className="h-6 w-6" />
         </WaButton>

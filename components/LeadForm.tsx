@@ -176,8 +176,8 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
             onClick={() => handleFacturaClick('si')}
             className={`flex-1 px-4 py-2 min-h-12 rounded-[8px] font-medium transition-all inline-flex items-center justify-center ${
               formData.factura === 'si'
-                ? 'bg-azure-deep text-white border border-azure-deep'
-                : 'bg-white border border-slate-200 text-ink hover:border-azure-deep'
+                ? 'bg-brand-deep text-white border border-brand-deep'
+                : 'bg-white border border-slate-200 text-ink hover:border-brand-deep'
             }`}
           >
             Sí
@@ -187,8 +187,8 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
             onClick={() => handleFacturaClick('no')}
             className={`flex-1 px-4 py-2 min-h-12 rounded-[8px] font-medium transition-all inline-flex items-center justify-center ${
               formData.factura === 'no'
-                ? 'bg-azure-deep text-white border border-azure-deep'
-                : 'bg-white border border-slate-200 text-ink hover:border-azure-deep'
+                ? 'bg-brand-deep text-white border border-brand-deep'
+                : 'bg-white border border-slate-200 text-ink hover:border-brand-deep'
             }`}
           >
             No
@@ -244,7 +244,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full px-4 py-2 min-h-12 rounded-[8px] font-semibold text-base transition-all inline-flex items-center justify-center bg-ink text-white hover:bg-azure-deep disabled:opacity-75 disabled:cursor-wait"
+          className="w-full px-4 py-2 min-h-12 rounded-[8px] font-semibold text-base transition-all inline-flex items-center justify-center bg-brand-deep text-white hover:bg-brand-darker disabled:opacity-75 disabled:cursor-wait"
         >
           {isLoading ? 'Enviando...' : 'Enviar datos'}
         </button>
@@ -255,7 +255,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
         <div
           className={`text-sm px-3 py-2.5 rounded text-center font-medium ${
             message.type === 'success'
-              ? 'bg-azure/10 text-azure-deep border border-azure/30'
+              ? 'bg-brand/10 text-brand-deep border border-brand/30'
               : 'bg-red-50 text-red-700 border border-red-200'
           }`}
         >

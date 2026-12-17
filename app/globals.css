@@ -24,7 +24,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, #2D5A8C, transparent);
+    background: linear-gradient(90deg, #1366D6, transparent);
     z-index: 1000;
     transform: scaleX(var(--scroll-progress, 0));
     transform-origin: left;
@@ -39,7 +39,7 @@
   .label-badge {
     font-family: var(--font-geist-mono);
     @apply text-xs font-medium tracking-widest uppercase mb-6;
-    color: #2D5A8C;
+    color: #1366D6;
     font-size: 11px;
     letter-spacing: 0.15em;
   }
@@ -118,7 +118,7 @@
   }
 
   .cta-primary:hover {
-    @apply bg-azure;
+    @apply bg-brand;
   }
 
   .cta-secondary {
@@ -145,7 +145,7 @@
     top: 0;
     bottom: 0;
     width: 1px;
-    background: #2D5A8C;
+    background: #1366D6;
     opacity: 0.3;
   }
 
@@ -157,7 +157,7 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #2D5A8C;
+    background: #1366D6;
   }
 
   .corner-bracket {
@@ -170,7 +170,7 @@
     position: absolute;
     width: 12px;
     height: 12px;
-    border: 1px solid #2D5A8C;
+    border: 1px solid #1366D6;
   }
 
   .corner-bracket::before {
@@ -311,7 +311,7 @@
 .stack-base {
   position: relative;
   background: linear-gradient(160deg, #0B1A2F, #14263D);
-  border: 1.5px solid #2D5A8C;
+  border: 1.5px solid #1366D6;
   border-radius: 11px;
   padding: 24px 22px;
   text-align: center;
@@ -327,7 +327,7 @@
   transform: translateX(-50%);
   width: 1px;
   height: 14px;
-  background: #2D5A8C;
+  background: #1366D6;
 }
 
 .stack-base::after {
@@ -472,14 +472,14 @@
 
 .card-hover:hover {
   transform: translateY(-3px);
-  border-color: #4A7BA7;
+  border-color: #1980F6;
   box-shadow: 0 8px 16px rgba(74, 123, 167, 0.12);
 }
 
 .card-hover:hover [role="img"],
 .card-hover:hover svg {
-  color: #4A7BA7;
-  stroke: #4A7BA7;
+  color: #1980F6;
+  stroke: #1980F6;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -515,7 +515,7 @@
 }
 
 .btn-secondary-hover:hover {
-  border-color: #4A7BA7;
+  border-color: #1980F6;
   background-color: rgba(74, 123, 167, 0.05);
 }
 
@@ -533,8 +533,8 @@
 }
 
 .link-hover:hover {
-  color: #4A7BA7;
-  border-bottom-color: #4A7BA7;
+  color: #1980F6;
+  border-bottom-color: #1980F6;
 }
 
 /* 3.5 — FAQ Accordion: background change + icon color */
@@ -548,7 +548,7 @@
 }
 
 .accordion-hover:hover .faq-icon {
-  color: #4A7BA7;
+  color: #1980F6;
 }
 
 /* 3.6 — Form Fields: border intensify + focus state */
@@ -558,12 +558,12 @@
 }
 
 .form-field:hover {
-  border-color: #4A7BA7;
+  border-color: #1980F6;
 }
 
 .form-field:focus {
   outline: none;
-  border-color: #4A7BA7;
+  border-color: #1980F6;
   box-shadow: 0 0 0 3px rgba(74, 123, 167, 0.1);
 }
 
@@ -620,13 +620,13 @@
   }
 }
 
-/* Tarjetas: leve elevación y borde azure al hover */
+/* Tarjetas: leve elevación y borde azul de marca al hover */
 .card-lift {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .card-lift:hover {
   transform: translateY(-3px);
-  border-color: #4a7ba7;
+  border-color: #1980F6;
   box-shadow: 0 14px 32px -18px rgba(11, 26, 47, 0.35);
 }
 

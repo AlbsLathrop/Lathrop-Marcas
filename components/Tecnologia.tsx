@@ -5,7 +5,7 @@ import WaButton, { WaIcon } from './WaButton'
 const resultados = [
   { marca: 'LUMEA', clase: '25', riesgo: 'Alto', pct: 82, tono: 'bg-[#C2564B]' },
   { marca: 'LUNA BELLA', clase: '25', riesgo: 'Medio', pct: 54, tono: 'bg-brass' },
-  { marca: 'ALUMA STUDIO', clase: '35', riesgo: 'Bajo', pct: 31, tono: 'bg-azure' },
+  { marca: 'ALUMA STUDIO', clase: '35', riesgo: 'Bajo', pct: 31, tono: 'bg-brand' },
 ]
 
 const puntos = [
@@ -50,7 +50,7 @@ function Maqueta() {
             ))}
           </ul>
           <div className="mt-4 rounded-lg border border-white/10 px-4 py-3 text-sm text-white/75">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-azure-light">Jurisprudencia</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-light">Jurisprudencia</span>
             <p className="mt-1">3 resoluciones del INAPI y del TDPI con marcas similares en esta clase.</p>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function Tecnologia() {
     <section className="bg-ink py-16 text-white md:py-24" aria-labelledby="tecnologia-titulo">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2 md:gap-16 md:px-8">
         <Reveal>
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-azure-light">Tecnología</p>
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">Tecnología</p>
           <h2 id="tecnologia-titulo" className="font-display text-3xl font-bold leading-tight md:text-5xl">
             Mi criterio, respaldado por mi propio software.
           </h2>
@@ -77,14 +77,14 @@ export default function Tecnologia() {
           <ul className="mt-6 space-y-3">
             {puntos.map((p) => (
               <li key={p} className="flex gap-3 text-base text-white/90">
-                <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brass" aria-hidden="true" />
+                <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand" aria-hidden="true" />
                 {p}
               </li>
             ))}
           </ul>
           <WaButton
             origin="markea"
-            className="btn-wa mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-azure-light"
+            className="btn-wa mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-brand-light"
           >
             <WaIcon />
             Revisa si hay marcas parecidas a la mía

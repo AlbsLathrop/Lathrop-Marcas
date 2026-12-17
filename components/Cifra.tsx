@@ -6,7 +6,7 @@ export default function Cifra() {
   return (
     <section className="bg-white py-16 md:py-20" aria-labelledby="cifra-titulo">
       <Reveal className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-[auto_1fr] md:gap-16 md:px-8">
-        <p className="font-display text-6xl font-bold leading-none tracking-tight text-ink md:text-8xl">
+        <p className="font-display text-6xl font-bold leading-none tracking-tight text-brand md:text-8xl">
           +<CountUp to={49} /> mil
         </p>
         <div>

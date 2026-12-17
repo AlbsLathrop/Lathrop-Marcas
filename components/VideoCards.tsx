@@ -37,7 +37,7 @@ export default function VideoCards() {
               </span>
             </div>
             <div className="p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-azure-deep">{v.tag}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">{v.tag}</p>
               <p className="mt-1 font-display text-lg font-bold text-ink">{v.name}</p>
               <p className="mt-1 text-sm text-graphite">{v.description}</p>
             </div>
