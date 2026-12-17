@@ -27,7 +27,7 @@ export default function AboutFirm() {
           </h2>
           <div className="mt-5 space-y-4 text-lg leading-relaxed text-graphite">
             <p>
-              Soy Alberto Lathrop, abogado especialista en marcas. Asesoro marcas desde 2022 y llevo cada caso personalmente: lo analizo, lo
+              Soy Alberto Lathrop, abogado especialista en marcas. Asesoro marcas desde 2024 y llevo cada caso personalmente: lo analizo, lo
               presento y lo defiendo.
             </p>
             <p>
@@ -41,7 +41,7 @@ export default function AboutFirm() {
           <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-bone-line pt-6">
             <div>
               <dt className="text-xs text-graphite">Asesorando marcas</dt>
-              <dd className="font-display text-xl font-bold text-ink">desde 2022</dd>
+              <dd className="font-display text-xl font-bold text-ink">desde 2024</dd>
             </div>
             <div>
               <dt className="text-xs text-graphite">Marcas asesoradas</dt>
