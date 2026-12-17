@@ -693,13 +693,6 @@
   display: none;
 }
 
-/* Espacio para la barra fija de WhatsApp en móvil */
-@media (max-width: 767px) {
-  body {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

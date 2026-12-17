@@ -14,7 +14,6 @@ type Riesgo = { title: string; description: string }
 const generales: Riesgo[] = [
   {
     title: 'Te pueden obligar a cambiar el nombre',
-    // [VERIFICAR] frase legal nueva
     description:
       'Si otro lo registra antes, queda en la posición fuerte y puede exigirte que dejes de usarlo. Defenderte por uso previo es posible, pero tienes que probarlo y actuar a tiempo.',
   },
@@ -25,8 +24,8 @@ const generales: Riesgo[] = [
   },
   {
     title: 'No puedes frenar a quien te copia',
-    // [VERIFICAR] frase legal nueva
-    description: 'Sin registro no tienes con qué actuar contra quien usa tu nombre o uno parecido para colgarse de tu prestigio.',
+    description:
+      'Sin registro, frenar a quien usa tu nombre o uno parecido es lento, caro y difícil de probar. Con registro, tienes cómo actuar.',
   },
 ]
 
@@ -84,10 +83,9 @@ export default function Risk() {
             <h2 id="riesgo-titulo" className="font-display text-3xl font-bold leading-tight md:text-5xl">
               Esto <span className="text-brass">NO</span> protege tu marca
             </h2>
-            {/* [VERIFICAR] frase legal nueva */}
             <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/75">
-              Desde la Ley 21.355, quien ya usaba una marca puede oponerse a que otro la registre. Pero tiene que probar ese uso y actuar a
-              tiempo, y es más caro, más lento e incierto que haber registrado primero.
+              Quien ya usaba una marca puede oponerse a que otro la registre, pero tiene que probar ese uso y reclamar a tiempo. Es más
+              caro, más lento e incierto que haber registrado primero.
             </p>
           </div>
           <ul className="space-y-3 self-center">

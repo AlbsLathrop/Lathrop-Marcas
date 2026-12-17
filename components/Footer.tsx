@@ -8,7 +8,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ink py-12 text-white">
+    <footer className="border-t border-white/10 bg-ink py-12 text-white max-md:pb-[calc(6rem+env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <div className="flex flex-col gap-6 border-b border-white/10 pb-8 md:flex-row md:items-center md:justify-between">
           <a href="/" className="flex items-center" aria-label="Lathrop Marcas, inicio">

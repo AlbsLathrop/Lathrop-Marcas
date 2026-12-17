@@ -59,13 +59,16 @@ export default function Hero() {
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <WaButton
-              origin="hero"
-              className="btn-wa inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-ink px-7 text-lg font-semibold text-white shadow-[0_12px_28px_-12px_rgba(11,26,47,0.55)] hover:bg-azure-deep"
-            >
-              <WaIcon />
-              Escríbeme MARCA
-            </WaButton>
+            {/* id usado por StickyWhatsApp para saber cuándo mostrar la barra/burbuja */}
+            <div id="hero-cta" className="flex flex-col sm:block">
+              <WaButton
+                origin="hero"
+                className="btn-wa inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-ink px-7 text-lg font-semibold text-white shadow-[0_12px_28px_-12px_rgba(11,26,47,0.55)] hover:bg-azure-deep"
+              >
+                <WaIcon />
+                Escríbeme MARCA
+              </WaButton>
+            </div>
             <p className="text-sm leading-snug text-graphite">
               Sin compromiso. Te digo qué necesita tu marca.
               <span className="block text-graphite/80">Respuesta dentro de 24 h hábiles.</span>
