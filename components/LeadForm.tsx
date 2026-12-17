@@ -110,7 +110,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className={`space-y-3 ${variant === 'dark' ? 'max-w-xl md:max-w-[68ch]' : 'max-w-md'}`}>
+    <form onSubmit={handleSubmit} className={`space-y-3 ${variant === 'dark' ? 'max-w-xl md:max-w-[68ch]' : 'w-full'}`}>
       {/* Nombre */}
       <div>
         <label htmlFor="nombre" className={`block text-sm font-medium mb-1 ${variant === 'dark' ? 'text-white' : 'text-graphite'}`}>
@@ -123,11 +123,11 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
           value={formData.nombre}
           onChange={handleChange}
           placeholder="Tu nombre"
-          className={`w-full px-4 py-2.5 border rounded-[8px] bg-white text-ink placeholder-graphite/50 form-field ${
+          className={`w-full px-4 py-3 min-h-12 text-base border rounded-[8px] bg-white text-ink placeholder-graphite/60 form-field ${
             errors.nombre ? 'border-red-500' : 'border-slate-200'
           }`}
         />
-        {errors.nombre && <p className="text-red-500 text-xs mt-1">{errors.nombre}</p>}
+        {errors.nombre && <p className="text-red-700 text-xs mt-1">{errors.nombre}</p>}
       </div>
 
       {/* Marca */}
@@ -142,11 +142,11 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
           value={formData.marca}
           onChange={handleChange}
           placeholder="Nombre de tu marca"
-          className={`w-full px-4 py-2.5 border rounded-[8px] bg-white text-ink placeholder-graphite/50 form-field ${
+          className={`w-full px-4 py-3 min-h-12 text-base border rounded-[8px] bg-white text-ink placeholder-graphite/60 form-field ${
             errors.marca ? 'border-red-500' : 'border-slate-200'
           }`}
         />
-        {errors.marca && <p className="text-red-500 text-xs mt-1">{errors.marca}</p>}
+        {errors.marca && <p className="text-red-700 text-xs mt-1">{errors.marca}</p>}
       </div>
 
       {/* Rubro */}
@@ -161,7 +161,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
           value={formData.rubro}
           onChange={handleChange}
           placeholder="Ej: ecommerce, servicios, etc."
-          className="w-full px-4 py-2.5 border border-slate-200 rounded-[8px] bg-white text-ink placeholder-graphite/50 form-field"
+          className="w-full px-4 py-3 min-h-12 text-base border border-slate-200 rounded-[8px] bg-white text-ink placeholder-graphite/60 form-field"
         />
       </div>
 
@@ -174,10 +174,10 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
           <button
             type="button"
             onClick={() => handleFacturaClick('si')}
-            className={`flex-1 px-4 py-2 min-h-11 rounded-[8px] font-medium transition-all inline-flex items-center justify-center ${
+            className={`flex-1 px-4 py-2 min-h-12 rounded-[8px] font-medium transition-all inline-flex items-center justify-center ${
               formData.factura === 'si'
-                ? 'bg-azure text-white border border-azure'
-                : 'bg-white border border-slate-200 text-ink hover:border-azure'
+                ? 'bg-brand-deep text-white border border-brand-deep'
+                : 'bg-white border border-slate-200 text-ink hover:border-brand-deep'
             }`}
           >
             Sí
@@ -185,10 +185,10 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
           <button
             type="button"
             onClick={() => handleFacturaClick('no')}
-            className={`flex-1 px-4 py-2 min-h-11 rounded-[8px] font-medium transition-all inline-flex items-center justify-center ${
+            className={`flex-1 px-4 py-2 min-h-12 rounded-[8px] font-medium transition-all inline-flex items-center justify-center ${
               formData.factura === 'no'
-                ? 'bg-azure text-white border border-azure'
-                : 'bg-white border border-slate-200 text-ink hover:border-azure'
+                ? 'bg-brand-deep text-white border border-brand-deep'
+                : 'bg-white border border-slate-200 text-ink hover:border-brand-deep'
             }`}
           >
             No
@@ -210,7 +210,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
             value={formData.telefono}
             onChange={handleChange}
             placeholder="+56 9 1234 5678"
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-[8px] bg-white text-ink placeholder-graphite/50 form-field"
+            className="w-full px-4 py-3 min-h-12 text-base border border-slate-200 rounded-[8px] bg-white text-ink placeholder-graphite/60 form-field"
           />
         </div>
 
@@ -226,7 +226,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
             value={formData.email}
             onChange={handleChange}
             placeholder="tu@email.com"
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-[8px] bg-white text-ink placeholder-graphite/50 form-field"
+            className="w-full px-4 py-3 min-h-12 text-base border border-slate-200 rounded-[8px] bg-white text-ink placeholder-graphite/60 form-field"
           />
         </div>
       </div>
@@ -236,7 +236,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full px-4 py-2 min-h-11 rounded-[8px] font-semibold text-base transition-all inline-flex items-center justify-center bg-white text-ink hover:bg-gray-100 disabled:opacity-75 disabled:cursor-wait"
+          className="w-full px-4 py-2 min-h-12 rounded-[8px] font-semibold text-base transition-all inline-flex items-center justify-center bg-white text-ink hover:bg-gray-100 disabled:opacity-75 disabled:cursor-wait"
         >
           {isLoading ? 'Enviando...' : 'Enviar datos'}
         </button>
@@ -244,7 +244,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full px-4 py-2 min-h-11 rounded-[8px] font-semibold text-base transition-all inline-flex items-center justify-center bg-ink text-white hover:bg-opacity-90 disabled:opacity-75 disabled:cursor-wait"
+          className="w-full px-4 py-2 min-h-12 rounded-[8px] font-semibold text-base transition-all inline-flex items-center justify-center bg-brand-deep text-white hover:bg-brand-darker disabled:opacity-75 disabled:cursor-wait"
         >
           {isLoading ? 'Enviando...' : 'Enviar datos'}
         </button>
@@ -255,7 +255,7 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
         <div
           className={`text-sm px-3 py-2.5 rounded text-center font-medium ${
             message.type === 'success'
-              ? 'bg-azure/10 text-azure border border-azure/20'
+              ? 'bg-brand/10 text-brand-deep border border-brand/30'
               : 'bg-red-50 text-red-700 border border-red-200'
           }`}
         >

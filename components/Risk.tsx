@@ -1,250 +1,111 @@
-import React from 'react';
+import type { ReactNode } from 'react'
+import Reveal from './Reveal'
+import RiskSegment from './RiskSegment'
+import WaButton, { WaIcon } from './WaButton'
+
+const noProtege = [
+  'Tu razón social',
+  'Tu inicio de actividades',
+  'Tu dominio .cl',
+  'Tu cuenta de Instagram',
+  'Tus años vendiendo con ese nombre',
+]
+
+const icon = (d: ReactNode) => (
+  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d}
+  </svg>
+)
+
+// Textos aprobados por Alberto, acortados a su primera oración para caber en 2 líneas.
+const generales: { title: string; description: string; icon: ReactNode }[] = [
+  {
+    title: 'Te pueden obligar a cambiar el nombre',
+    description: 'Si otro lo registra antes, queda en la posición fuerte y puede exigirte que dejes de usarlo.',
+    icon: icon(
+      <>
+        <path d="M4 7h13l-3-3" />
+        <path d="M20 17H7l3 3" />
+      </>
+    ),
+  },
+  {
+    title: 'Pierdes lo que invertiste',
+    description: 'Cambiar de nombre es rehacer letrero, packaging, redes y anuncios.',
+    icon: icon(
+      <>
+        <path d="M3 7l6 6 4-4 8 8" />
+        <path d="M21 11v6h-6" />
+      </>
+    ),
+  },
+  {
+    title: 'No puedes frenar a quien te copia',
+    description: 'Sin registro, frenar a quien usa tu nombre o uno parecido es lento, caro y difícil de probar.',
+    icon: icon(
+      <>
+        <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
+        <path d="M4 4l16 16" />
+      </>
+    ),
+  },
+]
 
 export default function Risk() {
-  const blockA = [
-    {
-      title: 'Te pueden quitar el nombre',
-      description: 'Si otro lo registra primero, legalmente pasa a ser suyo. Da lo mismo que tú lo uses hace años: te obligan a cambiarlo o a pagar por recuperarlo.',
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M13 36V6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M13 7L31 11.5L13 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          <circle cx="13" cy="36" r="2.3" stroke="currentColor" strokeWidth="1.5"/>
-        </svg>
-      ),
-    },
-    {
-      title: 'El rebranding lo pagas tú',
-      description: 'Logo, letrero, packaging, redes, posicionamiento, tus anuncios. Ese costo crece cada mes que sigues operando sin registrar.',
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="14" cy="14" r="8" stroke="currentColor" strokeWidth="1.5"/>
-          <circle cx="26" cy="26" r="8" stroke="currentColor" strokeWidth="1.5"/>
-          <path d="M20 20L30 30" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M14 6V22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M26 18V34" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-      ),
-    },
-    {
-      title: 'No puedes frenar a los que te copian',
-      description: 'Sin registro no tienes con qué. Cualquiera usa tu nombre para colgarse del prestigio que tú construiste.',
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 20L25 10M25 10L25 25M25 10L35 20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M12 22Q20 30 28 32" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-      ),
-    },
-  ];
-
-  const blockBServices = [
-    {
-      title: 'Otro abre con tu mismo nombre',
-      description: 'Y se cuelga de la reputación que te costó años construir. En servicios, el nombre es el activo.',
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="15" cy="15" r="8" stroke="currentColor" strokeWidth="1.5"/>
-          <path d="M21 21L28 28" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M15 12V18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M12 15H18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-      ),
-    },
-    {
-      title: 'Tu nombre está en la fachada',
-      description: 'Señalética, uniformes, boletas, contratos. Y tendrás que cambiar tu Instagram y tu web, perdiendo todo lo que construiste ahí.',
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 34V8L20 2L30 8V34Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M20 2V34" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M14 16H26" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M14 24H26" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-      ),
-    },
-  ];
-
-  const blockBProducts = [
-    {
-      title: 'Los marketplaces te frenan',
-      description: 'Mercado Libre y otros exigen marca para abrir Tienda Oficial. Es un techo invisible a tus ventas.',
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="12" width="28" height="18" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-          <path d="M6 18H34" stroke="currentColor" strokeWidth="1.5"/>
-          <path d="M12 12V30" stroke="currentColor" strokeWidth="1.5"/>
-          <path d="M28 12V30" stroke="currentColor" strokeWidth="1.5"/>
-        </svg>
-      ),
-    },
-    {
-      title: 'Pierdes lo invertido',
-      description: 'Inventario, packaging, posicionamiento y todo lo que gastaste en ads apuntando a un nombre que no es tuyo. Y las ventas caen si tienes que cambiar la marca o si aparece una parecida.',
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.5"/>
-          <path d="M20 20L28 28" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M12 8V16M8 12H16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-      ),
-    },
-  ];
-
-  const RiskCard = ({ risk }: { risk: any }) => (
-    <div className="p-6 md:p-8 rounded-[8px] bg-white shadow-md flex flex-col h-full card-hover">
-      {/* Icon */}
-      <div className="mb-4 text-ink" style={{ width: '32px', height: '32px' }}>
-        {risk.icon && React.cloneElement(risk.icon, { width: 32, height: 32 })}
-      </div>
-
-      {/* Title */}
-      <h3 className="text-lg font-display font-bold text-ink mb-2 leading-tight">
-        {risk.title}
-      </h3>
-
-      {/* Description */}
-      <p className="text-sm text-graphite leading-relaxed flex-grow">
-        {risk.description}
-      </p>
-    </div>
-  );
-
   return (
-    <section className="bg-ink text-white py-14 md:py-24">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        {/* Header */}
-        <div className="space-y-4 md:space-y-6 mb-3 md:mb-16">
-          <p className="label-badge text-azure-bright">El Riesgo de No Actuar</p>
-          <h2 className="text-4xl md:text-5xl lg:text-5xl font-display font-bold text-white leading-tight">
-            Sin registrar tu marca, tu negocio corre peligro.
-          </h2>
-          <p className="text-lg md:text-xl leading-relaxed text-white/70 max-w-[68ch] text-pretty">
-            Da lo mismo cuántos años lleves usándolo. Si no está inscrito, no es tuyo.
-          </p>
-        </div>
-
-        {/* Block A — Three cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6 mb-2 md:mb-4 md:mb-16">
-          {blockA.map((risk, index) => (
-            <RiskCard key={index} risk={risk} />
-          ))}
-        </div>
-
-        {/* What does NOT protect you */}
-        <div className="py-2 md:py-8 mb-12 md:mb-16 border-t border-b border-white/20 max-w-2xl">
-          <h3 className="text-base font-display font-bold text-white mb-6">
-            Lo que NO te protege la marca:
-          </h3>
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-red-400 flex-shrink-0">
-                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-              </svg>
-              <p className="text-sm text-white/70">Tu razón social</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-red-400 flex-shrink-0">
-                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-              </svg>
-              <p className="text-sm text-white/70">Tu inicio de actividades</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-red-400 flex-shrink-0">
-                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-              </svg>
-              <p className="text-sm text-white/70">Tu dominio .cl</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-red-400 flex-shrink-0">
-                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-              </svg>
-              <p className="text-sm text-white/70">Que vendas hace años</p>
-            </div>
+    <section className="grid-lines-dark bg-ink py-16 text-white md:py-24" aria-labelledby="riesgo-titulo">
+      <div className="mx-auto max-w-6xl px-4 md:px-8">
+        <Reveal className="grid gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
+          <div>
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">El riesgo</p>
+            <h2 id="riesgo-titulo" className="font-display text-3xl font-bold leading-tight md:text-5xl">
+              Esto <span className="text-brand">NO</span> protege tu marca
+            </h2>
+            <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/75">
+              Quien ya usaba una marca puede oponerse a que otro la registre, pero tiene que probar ese uso y reclamar a tiempo. Es más
+              caro, más lento e incierto que haber registrado primero.
+            </p>
           </div>
-        </div>
+          <ul className="space-y-3 self-center">
+            {noProtege.map((item) => (
+              <li key={item} className="card-dark flex items-center gap-3 px-4 py-3 text-base text-white/90">
+                <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0 text-[#F08A8A]" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
 
-        {/* Block B — Mobile: stacked by category, Desktop: side-by-side */}
-        <div className="mb-12 md:mb-16">
-          {/* Mobile Layout: Badge + Cards grouped by category */}
-          <div className="md:hidden space-y-8">
-            {/* Services Section */}
-            <div>
-              <div className="inline-flex items-center px-3 py-1.5 bg-azure text-white rounded font-mono text-xs font-bold uppercase tracking-widest mb-4">
-                Si ofreces servicios
+        <Reveal className="mt-14 md:mt-20">
+          <h3 className="mb-6 font-display text-2xl font-bold md:text-3xl">Lo que te puede pasar</h3>
+          <div className="grid gap-4 md:grid-cols-3">
+            {generales.map((r) => (
+              <div key={r.title} className="card-dark card-lift p-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/15 text-brand-light">{r.icon}</span>
+                <h4 className="mt-4 font-display text-lg font-bold leading-snug">{r.title}</h4>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-white/75">{r.description}</p>
               </div>
-              <div className="space-y-4">
-                {blockBServices.map((risk, index) => (
-                  <RiskCard key={`services-${index}`} risk={risk} />
-                ))}
-              </div>
-            </div>
-
-            {/* Products Section */}
-            <div>
-              <div className="inline-flex items-center px-3 py-1.5 bg-azure text-white rounded font-mono text-xs font-bold uppercase tracking-widest mb-4">
-                Si vendes productos
-              </div>
-              <div className="space-y-4">
-                {blockBProducts.map((risk, index) => (
-                  <RiskCard key={`products-${index}`} risk={risk} />
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
+        </Reveal>
 
-          {/* Desktop Layout: Badges row + 2x2 grid */}
-          <div className="hidden md:block">
-            {/* Badges row */}
-            <div className="grid grid-cols-2 gap-8 mb-6">
-              <div className="inline-flex items-center px-3 py-1.5 bg-azure text-white rounded font-mono text-xs font-bold uppercase tracking-widest">
-                Si ofreces servicios
-              </div>
-              <div className="inline-flex items-center px-3 py-1.5 bg-azure text-white rounded font-mono text-xs font-bold uppercase tracking-widest">
-                Si vendes productos
-              </div>
-            </div>
+        <Reveal className="mt-10">
+          <RiskSegment />
+        </Reveal>
 
-            {/* Cards grid - 2 columns, auto rows */}
-            <div className="grid grid-cols-2 gap-8 auto-rows-fr">
-              {/* Services cards */}
-              {blockBServices.map((risk, index) => (
-                <RiskCard key={`services-${index}`} risk={risk} />
-              ))}
-
-              {/* Products cards */}
-              {blockBProducts.map((risk, index) => (
-                <RiskCard key={`products-${index}`} risk={risk} />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Closing block with statistic */}
-        <div className="border-t border-white/20 pt-12 mt-12 md:mt-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-            {/* Left: Statistic */}
-            <div className="flex flex-col items-start md:items-center md:justify-center">
-              <p className="text-6xl md:text-7xl font-display font-bold text-brass leading-tight">
-                +200
-              </p>
-              <p className="text-base md:text-lg text-white/70 mt-4">
-                solicitudes de marca al día en Chile
-              </p>
-            </div>
-
-            {/* Right: Message */}
-            <div>
-              <p className="text-lg md:text-xl font-semibold text-white leading-relaxed">
-                Basta con que aparezca una parecida a la tuya para que el problema empiece a costar caro.
-              </p>
-              <p className="text-xs text-white/50 mt-6">
-                Fuente: INAPI.
-              </p>
-            </div>
-          </div>
+        <div className="mt-12 flex flex-col items-start gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-lg font-semibold">¿Usas un nombre que todavía no registras?</p>
+          <WaButton
+            origin="dolor"
+            className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-brand-light"
+          >
+            <WaIcon />
+            Escríbeme y lo revisamos
+          </WaButton>
         </div>
       </div>
     </section>
-  );
+  )
 }

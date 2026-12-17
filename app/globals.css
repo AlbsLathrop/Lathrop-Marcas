@@ -2,11 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
-
 @layer base {
   :root {
-    --font-geist-mono: 'JetBrains Mono', monospace;
+    /* JetBrains Mono se carga con next/font en app/layout.tsx */
+    --font-geist-mono: var(--font-mono), monospace;
   }
 
   html {
@@ -25,7 +24,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, #2D5A8C, transparent);
+    background: linear-gradient(90deg, #1366D6, transparent);
     z-index: 1000;
     transform: scaleX(var(--scroll-progress, 0));
     transform-origin: left;
@@ -40,7 +39,7 @@
   .label-badge {
     font-family: var(--font-geist-mono);
     @apply text-xs font-medium tracking-widest uppercase mb-6;
-    color: #2D5A8C;
+    color: #1366D6;
     font-size: 11px;
     letter-spacing: 0.15em;
   }
@@ -119,7 +118,7 @@
   }
 
   .cta-primary:hover {
-    @apply bg-azure;
+    @apply bg-brand;
   }
 
   .cta-secondary {
@@ -146,7 +145,7 @@
     top: 0;
     bottom: 0;
     width: 1px;
-    background: #2D5A8C;
+    background: #1366D6;
     opacity: 0.3;
   }
 
@@ -158,7 +157,7 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #2D5A8C;
+    background: #1366D6;
   }
 
   .corner-bracket {
@@ -171,7 +170,7 @@
     position: absolute;
     width: 12px;
     height: 12px;
-    border: 1px solid #2D5A8C;
+    border: 1px solid #1366D6;
   }
 
   .corner-bracket::before {
@@ -246,7 +245,7 @@
   display: block;
   margin-bottom: 16px;
   fill: none;
-  stroke: #C6A15B;
+  stroke: #1980F6;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -312,7 +311,7 @@
 .stack-base {
   position: relative;
   background: linear-gradient(160deg, #0B1A2F, #14263D);
-  border: 1.5px solid #2D5A8C;
+  border: 1.5px solid #1366D6;
   border-radius: 11px;
   padding: 24px 22px;
   text-align: center;
@@ -328,7 +327,7 @@
   transform: translateX(-50%);
   width: 1px;
   height: 14px;
-  background: #2D5A8C;
+  background: #1366D6;
 }
 
 .stack-base::after {
@@ -473,14 +472,14 @@
 
 .card-hover:hover {
   transform: translateY(-3px);
-  border-color: #4A7BA7;
+  border-color: #1980F6;
   box-shadow: 0 8px 16px rgba(74, 123, 167, 0.12);
 }
 
 .card-hover:hover [role="img"],
 .card-hover:hover svg {
-  color: #4A7BA7;
-  stroke: #4A7BA7;
+  color: #1980F6;
+  stroke: #1980F6;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -516,7 +515,7 @@
 }
 
 .btn-secondary-hover:hover {
-  border-color: #4A7BA7;
+  border-color: #1980F6;
   background-color: rgba(74, 123, 167, 0.05);
 }
 
@@ -534,8 +533,8 @@
 }
 
 .link-hover:hover {
-  color: #4A7BA7;
-  border-bottom-color: #4A7BA7;
+  color: #1980F6;
+  border-bottom-color: #1980F6;
 }
 
 /* 3.5 — FAQ Accordion: background change + icon color */
@@ -549,7 +548,7 @@
 }
 
 .accordion-hover:hover .faq-icon {
-  color: #4A7BA7;
+  color: #1980F6;
 }
 
 /* 3.6 — Form Fields: border intensify + focus state */
@@ -559,12 +558,12 @@
 }
 
 .form-field:hover {
-  border-color: #4A7BA7;
+  border-color: #1980F6;
 }
 
 .form-field:focus {
   outline: none;
-  border-color: #4A7BA7;
+  border-color: #1980F6;
   box-shadow: 0 0 0 3px rgba(74, 123, 167, 0.1);
 }
 
@@ -603,5 +602,223 @@
 
   .card-hover:hover {
     transform: none;
+  }
+}
+
+/* ── Landing pro ─────────────────────────────────────────── */
+
+/* Aparición suave al hacer scroll (components/Reveal.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tarjetas: mismo radio, borde y sombra en toda la página */
+.card {
+  border-radius: 1rem;
+  border: 1px solid #e6e9ee;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 26, 47, 0.04), 0 10px 28px -18px rgba(11, 26, 47, 0.22);
+}
+.card-dark {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.5);
+}
+/* Hover suave: 2 px de elevación y borde azul */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: #1980f6;
+  box-shadow: 0 1px 2px rgba(11, 26, 47, 0.05), 0 16px 32px -18px rgba(19, 102, 214, 0.35);
+}
+
+/* Logos de clientes: gris que pasa a color al hover */
+.logo-gray {
+  filter: grayscale(1);
+  opacity: 0.62;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+.logo-gray:hover {
+  filter: none;
+  opacity: 1;
+}
+
+/* Fondo sutil de puntos en el hero */
+.dot-grid {
+  background-image: radial-gradient(rgba(11, 26, 47, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 80%);
+}
+.grid-lines-dark {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subrayado animado del titular */
+.underline-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: underline-draw 0.9s 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes underline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Botón principal de WhatsApp */
+.btn-wa {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.btn-wa:hover {
+  transform: translateY(-2px);
+}
+
+/* FAQ con <details> */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+}
+.faq-plus {
+  transition: transform 0.2s ease;
+}
+
+/* Reseñas en móvil: carrusel con scroll-snap, sin JS */
+.snap-row {
+  scrollbar-width: none;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-lift,
+  .logo-gray,
+  .btn-wa,
+  .faq-plus {
+    transition: none;
+  }
+  .card-lift:hover,
+  .btn-wa:hover {
+    transform: none;
+  }
+  .underline-draw path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Foco visible al navegar con teclado */
+:focus-visible {
+  outline: 2px solid #1980f6;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.bg-ink :focus-visible,
+.grid-lines-dark :focus-visible {
+  outline-color: #5aa2f8;
+}
+
+/* Cinta de logos: máscara + color, para que todos tengan el mismo gris */
+.logo-mask {
+  display: block;
+  width: calc(var(--w) * var(--s, 1) * 1px);
+  height: calc(var(--h) * var(--s, 1) * 1px);
+  background-color: #8a94a3;
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+  transition: background-color 0.25s ease;
+}
+.logo-mask:hover {
+  background-color: #1980f6;
+}
+@media (min-width: 768px) {
+  .marquee {
+    --s: 1.25;
+  }
+}
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--dur, 48s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Barras que crecen al entrar en pantalla (dentro de .reveal) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .grow-y {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible .grow-y {
+    transform: none;
+  }
+}
+
+/* Tarjeta Markea del hero: cursor de la búsqueda */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: #1980f6;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.risk-bar {
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+  .caret {
+    animation: none;
+  }
+  .risk-bar {
+    transition: none;
   }
 }

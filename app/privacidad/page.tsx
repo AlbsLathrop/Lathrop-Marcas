@@ -14,7 +14,7 @@ export default function Privacidad() {
         <section>
           <h2 className="text-2xl font-display font-bold text-ink mb-4">1. Responsable del Tratamiento</h2>
           <p>
-            Alberto Lathrop (en adelante, "Empresa") es responsable del tratamiento de los datos personales que usted proporciona a través de este sitio web.
+            Alberto Lathrop (en adelante, &quot;Empresa&quot;) es responsable del tratamiento de los datos personales que usted proporciona a través de este sitio web.
           </p>
         </section>
 
@@ -75,7 +75,7 @@ export default function Privacidad() {
             <li>Solicitar eliminación cuando corresponda</li>
           </ul>
           <p className="mt-4">
-            Para ejercer estos derechos, contacte a: <strong>alathrop@abogapymes.cl</strong>
+            Para ejercer estos derechos, contacte a: <strong>alberto@lathropmarcas.cl</strong>
           </p>
         </section>
 
@@ -96,7 +96,7 @@ export default function Privacidad() {
         <section>
           <h2 className="text-2xl font-display font-bold text-ink mb-4">9. Contacto</h2>
           <p>
-            Para consultas sobre privacidad: <strong>alathrop@abogapymes.cl</strong>
+            Para consultas sobre privacidad: <strong>alberto@lathropmarcas.cl</strong>
           </p>
           <p className="text-sm text-graphite mt-4">
             Última actualización: {new Date().toLocaleDateString('es-CL')}
