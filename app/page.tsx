@@ -5,6 +5,7 @@ import Cifra from '@/components/Cifra'
 import Process from '@/components/Process'
 import Tecnologia from '@/components/Tecnologia'
 import Resultados from '@/components/Resultados'
+import ParaTi from '@/components/ParaTi'
 import Empezamos from '@/components/Empezamos'
 import AboutFirm from '@/components/AboutFirm'
 import FAQ from '@/components/FAQ'
@@ -23,6 +24,7 @@ export default function Home() {
       <Process />
       <Tecnologia />
       <Resultados />
+      <ParaTi />
       <Empezamos />
       <AboutFirm />
       <FAQ />
