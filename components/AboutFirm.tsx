@@ -7,13 +7,13 @@ export default function AboutFirm() {
   return (
     <section className="bg-bone py-16 md:py-24" aria-labelledby="sobre-mi-titulo">
       <Reveal className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-8">
-        <div className="relative mx-auto w-full max-w-[340px]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#E2E3E4] shadow-[0_30px_60px_-30px_rgba(11,26,47,0.45)]">
+        <div className="relative mx-auto w-full max-w-[460px]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#E2E3E4] shadow-[0_30px_60px_-30px_rgba(11,26,47,0.45)]">
             <Image
               src={PHOTOS.sobreMi.src}
               alt="Alberto Lathrop, abogado especialista en marcas"
               fill
-              sizes="(min-width: 768px) 340px, 90vw"
+              sizes="(min-width: 768px) 460px, 90vw"
               className="object-cover"
               style={{ objectPosition: PHOTOS.sobreMi.focus }}
             />
