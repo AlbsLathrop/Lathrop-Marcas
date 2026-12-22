@@ -250,6 +250,10 @@ export default function LeadForm({ variant = 'light' }: LeadFormProps) {
         </button>
       )}
 
+      <p className={`text-xs leading-relaxed ${variant === 'dark' ? 'text-white/70' : 'text-graphite'}`}>
+        Lo que me cuentas queda entre nosotros: uso tus datos solo para responderte sobre tu marca.
+      </p>
+
       {/* Message */}
       {message && (
         <div

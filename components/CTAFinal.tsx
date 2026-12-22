@@ -21,6 +21,20 @@ export default function CTAFinal() {
             Escríbeme MARCA
           </WaButton>
           <p className="mt-3 text-sm text-white/70">Respuesta dentro de 24 h hábiles.</p>
+
+          <div className="mt-10 max-w-[44ch] rounded-xl border border-white/15 bg-white/5 p-5">
+            <p className="font-display text-lg font-semibold">¿Todavía no lo tienes claro?</p>
+            <p className="mt-1 text-[15px] text-white/75">
+              Te mando gratis un checklist de 9 preguntas para revisar antes de registrar tu marca.
+            </p>
+            <WaButton
+              origin="checklist"
+              className="mt-4 inline-flex min-h-12 items-center gap-2 font-semibold text-brand-light underline-offset-4 hover:underline"
+            >
+              <WaIcon className="h-4 w-4" />
+              Pídeme el checklist
+            </WaButton>
+          </div>
         </div>
 
         <div className="rounded-2xl bg-white p-6 text-ink shadow-xl md:p-8">

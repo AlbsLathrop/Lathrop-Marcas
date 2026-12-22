@@ -5,7 +5,7 @@ import WaButton, { WaIcon } from './WaButton'
 const resultados = [
   { marca: 'LUMEA', clase: '25', riesgo: 'Alto', pct: 82, tono: 'bg-[#E5675F]' },
   { marca: 'LUNA BELLA', clase: '25', riesgo: 'Medio', pct: 54, tono: 'bg-brand' },
-  { marca: 'ALUMA STUDIO', clase: '35', riesgo: 'Bajo', pct: 31, tono: 'bg-[#8A94A3]' },
+  { marca: 'ALUMA STUDIO', clase: '25', riesgo: 'Bajo', pct: 31, tono: 'bg-[#8A94A3]' },
 ]
 
 const puntos = [
@@ -89,7 +89,7 @@ export default function Tecnologia() {
             className="btn-wa mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-brand-light"
           >
             <WaIcon />
-            Revisa si hay marcas parecidas a la mía
+            Quiero saber qué necesita mi marca
           </WaButton>
         </Reveal>
         <Reveal>

@@ -16,13 +16,14 @@ export const WHATSAPP_MESSAGES = {
   cierre: 'Hola Alberto, quiero conversar sobre mi marca.',
   // Botones nuevos
   dolor: 'Hola Alberto, uso un nombre que todavía no registro. ¿Qué necesita mi marca?',
-  markea: 'Hola Alberto, quiero que revises si hay marcas parecidas a la mía.',
+  markea: 'Hola Alberto, vi Markea en tu sitio y quiero saber qué necesita mi marca.',
   resultados: 'Hola Alberto, vi los casos en tu sitio y quiero revisar mi marca.',
   sobreMi: 'Hola Alberto, quiero que veas mi marca.',
   barraMovil: 'Hola Alberto, MARCA. Quiero saber qué necesita mi marca.',
   flotante: 'Hola Alberto, MARCA. Quiero proteger mi nombre.',
   heroMarkea: 'Hola Alberto, quiero saber si hay marcas parecidas a la mía.',
   footer: 'Hola Alberto, quiero consultarte por mi marca.',
+  checklist: 'Hola Alberto, MARCA. Todavía no estoy listo, ¿me mandas el checklist antes de registrar?',
 } as const;
 
 export type WhatsAppOrigin = keyof typeof WHATSAPP_MESSAGES;
