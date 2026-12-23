@@ -1,6 +1,8 @@
 // Contacto por WhatsApp: número y enlaces en un solo lugar.
 // Cada botón tiene su propio ?text= para saber de qué botón vino el lead.
 // Los textos de los botones que ya existían se conservan tal cual.
+// ALBS (n8n, nodo "Decidir respuesta") reconoce estos 17 textos exactos, en este orden, como WEB1 a WEB17
+// para guardar el lead con origen landing. Si cambias, agregas o reordenas uno, actualiza también esa lista.
 
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '56959356983';
 
