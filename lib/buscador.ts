@@ -6,7 +6,7 @@ export const BUSCADOR_API = process.env.NEXT_PUBLIC_BUSCADOR_API || 'https://mar
 
 export type Riesgo = 'bajo' | 'medio' | 'alto'
 export interface ClaseResultado { clase: number; nombre: string; motivo: string; similares: number; nivel: Riesgo }
-export interface Resultado { ok: true; marca: string; riesgo: Riesgo; similares: number; clases: ClaseResultado[]; restantes: number }
+export interface Resultado { ok: true; marca: string; riesgo: Riesgo; similares: number; clases: ClaseResultado[]; restantes: number; ref?: string | null }
 export interface ErrorBuscador { ok: false; codigo: string; error: string; errores?: Record<string, string> }
 
 // La marca va entre comillas: ALBS lee "MARCA <código>" (p. ej. MARCA V01) como código de anuncio, y una marca como "Vo2" lo confundiría.
@@ -66,4 +66,13 @@ export async function buscar(datos: Record<string, unknown>): Promise<Resultado 
     error: String(o.error || 'No pudimos terminar la búsqueda. Escríbenos por WhatsApp y la vemos contigo.'),
     errores: o.errores,
   }
+}
+
+// Avisa a Markea qué botón apretó la persona (Informe o Registro). text/plain + keepalive: no pide permiso CORS
+// y sigue aunque la pestaña se vaya a WhatsApp. Si falla, no pasa nada.
+export function avisarClic(ref: string | null | undefined, boton: 'informe' | 'registro') {
+  if (!ref) return
+  try {
+    fetch(BUSCADOR_API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ accion: 'clic', ref, boton }) }).catch(() => {})
+  } catch { /* nada */ }
 }
