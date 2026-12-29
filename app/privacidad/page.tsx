@@ -15,7 +15,7 @@ export default function Privacidad() {
       title="Política de Privacidad"
       version={
         <>
-          Versión 1.0 · Vigente desde el 17 de diciembre de 2026
+          Versión 1.1 · Vigente desde el 29 de diciembre de 2026
         </>
       }
     >
