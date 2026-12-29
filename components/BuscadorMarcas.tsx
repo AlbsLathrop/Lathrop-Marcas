@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getFirstTouch } from '@/lib/attribution'
 import { WaIcon } from './WaButton'
 import {
@@ -9,6 +9,7 @@ import {
   textoResultado,
   textoWa,
   waUrl,
+  avisarClic,
   type ErrorBuscador,
   type Resultado,
   type Riesgo,
@@ -27,11 +28,45 @@ function Medidor({ riesgo, chico = false }: { riesgo: Riesgo; chico?: boolean })
       {[1, 2, 3].map((i) => (
         <span
           key={i}
-          className={`${chico ? 'w-1.5' : 'w-2.5'} rounded-sm ${i <= n ? 'bg-brand' : 'bg-bone-line'}`}
-          style={{ height: `${(chico ? 5 : 9) + i * (chico ? 2 : 5)}px` }}
+          className={`medidor-barra ${chico ? 'w-1.5' : 'w-2.5'} rounded-sm ${i <= n ? 'bg-brand' : 'bg-bone-line'}`}
+          style={{ height: `${(chico ? 5 : 9) + i * (chico ? 2 : 5)}px`, animationDelay: `${(chico ? 350 : 150) + i * 110}ms` }}
         />
       ))}
     </span>
+  )
+}
+
+// Mientras busca: tres pasos que avanzan solos (la búsqueda real toma unos 3 a 5 segundos).
+const PASOS_BUSQUEDA = ['Elegimos las clases de tu rubro', 'Revisamos la base de marcas de INAPI', 'Calculamos el nivel de riesgo']
+function BusquedaEnCurso({ marca }: { marca: string }) {
+  const [paso, setPaso] = useState(0)
+  useEffect(() => {
+    const t1 = setTimeout(() => setPaso(1), 1300)
+    const t2 = setTimeout(() => setPaso(2), 2800)
+    return () => { clearTimeout(t1); clearTimeout(t2) }
+  }, [])
+  return (
+    <div className="card escaneo p-6 md:p-8" role="status" aria-live="polite">
+      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-deep">Buscando &quot;{marca}&quot;</p>
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-bone-line">
+        <div className="barra-busqueda h-full w-full rounded-full bg-brand" />
+      </div>
+      <ul className="mt-5 space-y-3">
+        {PASOS_BUSQUEDA.map((t, i) => (
+          <li key={t} className={`paso-busqueda flex items-center gap-3 text-sm text-[#0E1329] ${i < paso ? 'listo' : i === paso ? 'activo' : ''}`}>
+            {i < paso ? (
+              <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-brand" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            ) : i === paso ? (
+              <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-bone-line border-t-brand motion-reduce:animate-none" aria-hidden="true" />
+            ) : (
+              <span className="h-5 w-5 shrink-0 rounded-full border-2 border-bone-line" aria-hidden="true" />
+            )}
+            {t}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-5 text-xs text-graphite">Toma unos segundos.</p>
+    </div>
   )
 }
 
@@ -105,7 +140,7 @@ export default function BuscadorMarcas() {
     <div ref={arriba} className="scroll-mt-24">
       {/* Paso 1: la marca */}
       {paso === 'marca' && (
-        <form onSubmit={continuar} className="card space-y-4 p-5 md:p-7" noValidate>
+        <form onSubmit={continuar} className="card borde-vivo space-y-4 p-5 md:p-7" noValidate>
           <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-deep">Paso 1 de 2 · Tu marca</p>
           <div>
             <label htmlFor="b-marca" className={etiqueta}>Nombre de tu marca</label>
@@ -128,7 +163,7 @@ export default function BuscadorMarcas() {
 
       {/* Paso 2: los datos, antes del resultado */}
       {paso === 'datos' && (
-        <form onSubmit={enviar} className="card space-y-4 p-5 md:p-7" noValidate>
+        <form onSubmit={enviar} className="card borde-vivo space-y-4 p-5 md:p-7" noValidate>
           <div className="flex items-center justify-between">
             <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-deep">Paso 2 de 2 · Tus datos</p>
             <button type="button" onClick={() => setPaso('marca')} className="text-sm text-brand-deep underline underline-offset-2">Volver</button>
@@ -179,11 +214,7 @@ export default function BuscadorMarcas() {
       )}
 
       {paso === 'cargando' && (
-        <div className="card flex flex-col items-center gap-4 p-8 text-center" role="status" aria-live="polite">
-          <span className="h-8 w-8 animate-spin rounded-full border-2 border-bone-line border-t-brand motion-reduce:animate-none" aria-hidden="true" />
-          <p className="font-semibold text-[#0E1329]">Buscando &quot;{f.marca.trim()}&quot; en la base de INAPI…</p>
-          <p className="text-sm text-graphite">Elegimos las clases de tu rubro y revisamos las marcas parecidas. Toma unos segundos.</p>
-        </div>
+        <BusquedaEnCurso marca={f.marca.trim()} />
       )}
 
       {paso === 'resultado' && resultado && <VistaResultado r={resultado} onOtra={otraBusqueda} />}
@@ -207,13 +238,16 @@ export default function BuscadorMarcas() {
 function VistaResultado({ r, onOtra }: { r: Resultado; onOtra: () => void }) {
   const t = textoResultado(r)
   const informePrimero = r.riesgo !== 'bajo'
+  const clic = (boton: 'informe' | 'registro') => {
+    avisarClic(r.ref, boton)
+  }
   const btnPrimario = 'btn-wa inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-deep px-4 font-semibold text-white hover:bg-brand-darker'
   const btnSecundario = 'btn-wa inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg border border-brand-deep bg-white px-4 font-semibold text-brand-deep hover:bg-bone'
   const informe = (
     <div className="rounded-xl border border-bone-line bg-white p-5">
       <p className="font-semibold text-[#0E1329]">Informe Marcario</p>
       <p className="mt-1 text-sm text-graphite">Te digo con claridad si conviene registrar, qué marcas te pueden complicar y cómo ajustar el nombre o las clases.</p>
-      <a href={waUrl(textoWa.informe(r.marca, r.riesgo))} target="_blank" rel="noopener noreferrer" className={`mt-4 ${informePrimero ? btnPrimario : btnSecundario}`}>
+      <a href={waUrl(textoWa.informe(r.marca, r.riesgo))} target="_blank" rel="noopener noreferrer" onClick={() => clic('informe')} data-sin-lead className={`mt-4 ${informePrimero ? btnPrimario : btnSecundario}`}>
         <WaIcon className="h-5 w-5" /> Pedir mi Informe
       </a>
     </div>
@@ -222,14 +256,14 @@ function VistaResultado({ r, onOtra }: { r: Resultado; onOtra: () => void }) {
     <div className="rounded-xl border border-bone-line bg-white p-5">
       <p className="font-semibold text-[#0E1329]">Registro de marca</p>
       <p className="mt-1 text-sm text-graphite">Si ya lo tienes claro, presento la solicitud ante INAPI y la sigo hasta que tu marca quede registrada.</p>
-      <a href={waUrl(textoWa.registro(r.marca))} target="_blank" rel="noopener noreferrer" className={`mt-4 ${informePrimero ? btnSecundario : btnPrimario}`}>
+      <a href={waUrl(textoWa.registro(r.marca))} target="_blank" rel="noopener noreferrer" onClick={() => clic('registro')} data-sin-lead className={`mt-4 ${informePrimero ? btnSecundario : btnPrimario}`}>
         <WaIcon className="h-5 w-5" /> Iniciar el registro
       </a>
     </div>
   )
   return (
     <div className="space-y-5" aria-live="polite">
-      <div className="card p-6 md:p-8">
+      <div className="card aparece p-6 md:p-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-deep">Resultado para &quot;{r.marca}&quot;</p>
         <div className="mt-3 flex items-center gap-3">
           <Medidor riesgo={r.riesgo} />
@@ -239,8 +273,8 @@ function VistaResultado({ r, onOtra }: { r: Resultado; onOtra: () => void }) {
         <p className="mt-2 text-sm text-graphite">{t.detalle}</p>
 
         <ul className="mt-5 divide-y divide-bone-line border-y border-bone-line">
-          {r.clases.map((c) => (
-            <li key={c.clase} className="flex items-start justify-between gap-4 py-3">
+          {r.clases.map((c, i) => (
+            <li key={c.clase} className="aparece flex items-start justify-between gap-4 py-3" style={{ animationDelay: `${250 + i * 120}ms` }}>
               <div>
                 <p className="text-sm font-semibold text-[#0E1329]">Clase {c.clase} · {c.nombre}</p>
                 {c.motivo && <p className="text-xs text-graphite">{c.motivo}</p>}
@@ -255,7 +289,7 @@ function VistaResultado({ r, onOtra }: { r: Resultado; onOtra: () => void }) {
         <p className="mt-4 text-xs text-graphite">{AVISO} No muestra las marcas encontradas ni revisa logos: ese análisis va en el Informe.</p>
       </div>
 
-      <div>
+      <div className="aparece" style={{ animationDelay: '600ms' }}>
         <p className="mb-3 font-semibold text-[#0E1329]">¿Qué sigue?</p>
         <div className="grid gap-4 md:grid-cols-2">
           {informePrimero ? <>{informe}{registro}</> : <>{registro}{informe}</>}
