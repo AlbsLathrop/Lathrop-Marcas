@@ -9,6 +9,7 @@ import {
   textoResultado,
   textoWa,
   waUrl,
+  avisarClic,
   type ErrorBuscador,
   type Resultado,
   type Riesgo,
@@ -207,13 +208,16 @@ export default function BuscadorMarcas() {
 function VistaResultado({ r, onOtra }: { r: Resultado; onOtra: () => void }) {
   const t = textoResultado(r)
   const informePrimero = r.riesgo !== 'bajo'
+  const clic = (boton: 'informe' | 'registro') => {
+    avisarClic(r.ref, boton)
+  }
   const btnPrimario = 'btn-wa inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-deep px-4 font-semibold text-white hover:bg-brand-darker'
   const btnSecundario = 'btn-wa inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg border border-brand-deep bg-white px-4 font-semibold text-brand-deep hover:bg-bone'
   const informe = (
     <div className="rounded-xl border border-bone-line bg-white p-5">
       <p className="font-semibold text-[#0E1329]">Informe Marcario</p>
       <p className="mt-1 text-sm text-graphite">Te digo con claridad si conviene registrar, qué marcas te pueden complicar y cómo ajustar el nombre o las clases.</p>
-      <a href={waUrl(textoWa.informe(r.marca, r.riesgo))} target="_blank" rel="noopener noreferrer" className={`mt-4 ${informePrimero ? btnPrimario : btnSecundario}`}>
+      <a href={waUrl(textoWa.informe(r.marca, r.riesgo))} target="_blank" rel="noopener noreferrer" onClick={() => clic('informe')} data-sin-lead className={`mt-4 ${informePrimero ? btnPrimario : btnSecundario}`}>
         <WaIcon className="h-5 w-5" /> Pedir mi Informe
       </a>
     </div>
@@ -222,7 +226,7 @@ function VistaResultado({ r, onOtra }: { r: Resultado; onOtra: () => void }) {
     <div className="rounded-xl border border-bone-line bg-white p-5">
       <p className="font-semibold text-[#0E1329]">Registro de marca</p>
       <p className="mt-1 text-sm text-graphite">Si ya lo tienes claro, presento la solicitud ante INAPI y la sigo hasta que tu marca quede registrada.</p>
-      <a href={waUrl(textoWa.registro(r.marca))} target="_blank" rel="noopener noreferrer" className={`mt-4 ${informePrimero ? btnSecundario : btnPrimario}`}>
+      <a href={waUrl(textoWa.registro(r.marca))} target="_blank" rel="noopener noreferrer" onClick={() => clic('registro')} data-sin-lead className={`mt-4 ${informePrimero ? btnSecundario : btnPrimario}`}>
         <WaIcon className="h-5 w-5" /> Iniciar el registro
       </a>
     </div>
