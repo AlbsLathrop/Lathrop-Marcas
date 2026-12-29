@@ -88,7 +88,7 @@ export default function Risk() {
               Tu marca es <span className="text-brand">la base de tu empresa</span>
             </h3>
             <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/75">
-              Tus ventas, tus anuncios y tu inventario se apoyan en el nombre. Si otro lo registra antes, esto es lo que te puede pasar:
+              Tus ventas, tus anuncios y tu inventario se apoyan en el nombre. Si otro lo registra antes, todo eso queda en riesgo.
             </p>
           </div>
           <div className="md:col-start-1 md:row-span-2 md:row-start-1 md:self-center">
