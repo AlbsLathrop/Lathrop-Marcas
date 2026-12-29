@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Reveal from './Reveal'
 import RiskSegment from './RiskSegment'
+import Piramide from './Piramide'
 import WaButton, { WaIcon } from './WaButton'
 
 const noProtege = [
@@ -17,11 +18,12 @@ const icon = (d: ReactNode) => (
   </svg>
 )
 
-// Textos aprobados por Alberto, acortados a su primera oración para caber en 2 líneas.
+// Textos aprobados por Alberto, con ajustes de precisión legal (dic 2026): el registro protege en su rubro,
+// y sin registro sí se puede frenar a un copión, pero es más lento, caro e incierto.
 const generales: { title: string; description: string; icon: ReactNode }[] = [
   {
     title: 'Te pueden obligar a cambiar el nombre',
-    description: 'Si otro lo registra antes, queda en la posición fuerte y puede exigirte que dejes de usarlo.',
+    description: 'Si otro lo registra primero en tu rubro, queda en la posición fuerte y puede exigirte que dejes de usarlo.',
     icon: icon(
       <>
         <path d="M4 7h13l-3-3" />
@@ -40,8 +42,8 @@ const generales: { title: string; description: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: 'No puedes frenar a quien te copia',
-    description: 'Sin registro, frenar a quien usa tu nombre o uno parecido es lento, caro y difícil de probar.',
+    title: 'Frenar a quien te copia es cuesta arriba',
+    description: 'Sin registro, tienes que probar que usabas el nombre primero. Es más lento, más caro y más incierto.',
     icon: icon(
       <>
         <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
@@ -69,7 +71,7 @@ export default function Risk() {
           <ul className="space-y-3 self-center">
             {noProtege.map((item) => (
               <li key={item} className="card-dark flex items-center gap-3 px-4 py-3 text-base text-white/90">
-                <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0 text-[#F08A8A]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0 text-white/40" aria-hidden="true">
                   <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
                 </svg>
                 {item}
@@ -78,31 +80,55 @@ export default function Risk() {
           </ul>
         </Reveal>
 
-        <Reveal className="mt-14 md:mt-20">
-          <h3 className="mb-6 font-display text-2xl font-bold md:text-3xl">Lo que te puede pasar</h3>
-          <div className="grid gap-4 md:grid-cols-3">
-            {generales.map((r) => (
-              <div key={r.title} className="card-dark card-lift p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/15 text-brand-light">{r.icon}</span>
-                <h4 className="mt-4 font-display text-lg font-bold leading-snug">{r.title}</h4>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-white/75">{r.description}</p>
-              </div>
-            ))}
+        {/* En móvil: título, pirámide y consecuencias. En escritorio: pirámide a la izquierda. */}
+        <Reveal className="mt-14 grid gap-8 md:mt-20 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-x-14 md:gap-y-6">
+          <div className="md:col-start-2 md:row-start-1 md:self-end">
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">Por qué registrar</p>
+            <h3 className="font-display text-2xl font-bold leading-tight md:text-4xl">
+              Tu marca es <span className="text-brand">la base de tu empresa</span>
+            </h3>
+            <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/75">
+              Tus ventas, tus anuncios y tu inventario se apoyan en el nombre. Si otro lo registra antes, todo eso queda en riesgo.
+            </p>
           </div>
+          <div className="md:col-start-1 md:row-span-2 md:row-start-1 md:self-center">
+            <Piramide />
+          </div>
+          <ul className="space-y-3 md:col-start-2 md:row-start-2">
+            {generales.map((r) => (
+              <li key={r.title} className="card-dark card-lift flex gap-4 p-5">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand-light">{r.icon}</span>
+                <div>
+                  <h4 className="font-display text-lg font-bold leading-snug">{r.title}</h4>
+                  <p className="mt-1 text-[15px] leading-relaxed text-white/75">{r.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
-        <Reveal className="mt-10">
+        <Reveal className="mt-14 md:mt-16">
+          <p className="mb-4 text-lg font-semibold text-white/90">¿Y en tu caso?</p>
           <RiskSegment />
         </Reveal>
 
         <div className="mt-12 flex flex-col items-start gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-lg font-semibold">¿Usas un nombre que todavía no registras?</p>
+          <div>
+            <p className="text-lg font-semibold">¿Usas un nombre que todavía no registras?</p>
+            <p className="mt-1 text-[15px] text-white/70">
+              Mira primero el riesgo en el{' '}
+              <a href="/buscador" className="font-semibold text-brand-light underline underline-offset-4 hover:text-white">
+                buscador de marcas
+              </a>
+              , o escríbeme y te explico cómo registrarlo.
+            </p>
+          </div>
           <WaButton
             origin="dolor"
             className="btn-wa inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-ink hover:bg-brand-light"
           >
             <WaIcon />
-            Escríbeme y lo revisamos
+            Escríbeme por WhatsApp
           </WaButton>
         </div>
       </div>

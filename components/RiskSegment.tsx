@@ -8,15 +8,15 @@ const SEGMENTOS: Record<'productos' | 'servicios', { label: string; items: Item[
   productos: {
     label: 'Vendo productos',
     items: [
-      { title: 'Sin Tienda Oficial en Mercado Libre', description: 'Mercado Libre pide la marca para abrir Tienda Oficial. Sin ella, ese canal queda cerrado.' },
-      { title: 'Inventario y packaging en riesgo', description: 'Etiquetas, envases y stock con un nombre que no es tuyo.' },
+      { title: 'Sin Tienda Oficial en Mercado Libre', description: 'Mercado Libre puede pedirte el registro de la marca para abrir Tienda Oficial. Sin él, ese canal se te cierra.' },
+      { title: 'Inventario y packaging en riesgo', description: 'Etiquetas, envases y stock con un nombre que todavía no tienes protegido.' },
     ],
   },
   servicios: {
     label: 'Ofrezco servicios',
     items: [
       { title: 'Otro abre con tu mismo nombre', description: 'Y se cuelga de la reputación que te costó años construir.' },
-      { title: 'Tu nombre está en todas partes', description: 'Letrero, uniformes, boletas, contratos y redes. Cambiarlo es partir de cero.' },
+      { title: 'Tu nombre está en todas partes', description: 'Letrero, uniformes, boletas, contratos y redes. Cambiarlo es rehacer todo eso.' },
     ],
   },
 }

@@ -814,3 +814,28 @@
     transform: none;
   }
 }
+
+/* Pirámide de la sección de riesgo: los pisos se caen cuando se quita la base */
+.piramide-piso {
+  transition: transform 0.45s ease, opacity 0.45s ease, color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+.piramide-cae {
+  transform: translateY(6px);
+  opacity: 0.55;
+}
+.piramide-cae:nth-child(odd) {
+  transform: translateY(6px) rotate(-1.5deg);
+}
+.piramide-cae:nth-child(even) {
+  transform: translateY(6px) rotate(1.5deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .piramide-piso {
+    transition: none;
+  }
+  .piramide-cae,
+  .piramide-cae:nth-child(odd),
+  .piramide-cae:nth-child(even) {
+    transform: none;
+  }
+}
