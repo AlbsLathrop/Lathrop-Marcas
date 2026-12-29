@@ -29,7 +29,7 @@ export default function Buscador() {
         <div className="font-sans">
           <p className="entrada entrada-1 mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-deep">Buscador de marcas · INAPI</p>
           <h1 className="entrada entrada-1 text-[2rem] font-bold leading-[1.08] tracking-tight text-[#0E1329] md:text-5xl">
-            ¿Hay marcas parecidas <span className="text-brand">a la tuya</span>?
+            ¿Hay marcas parecidas <span className="text-brand">a la tuya?</span>
           </h1>
           <p className="entrada entrada-2 mt-4 text-lg text-graphite">
             Escribe tu marca y a qué te dedicas. En segundos ves el nivel de riesgo en las clases de tu rubro.
