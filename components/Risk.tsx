@@ -80,11 +80,9 @@ export default function Risk() {
           </ul>
         </Reveal>
 
-        <Reveal className="mt-14 grid gap-10 md:mt-20 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-center md:gap-14">
-          <div className="order-2 md:order-1">
-            <Piramide />
-          </div>
-          <div className="order-1 md:order-2">
+        {/* En móvil: título, pirámide y consecuencias. En escritorio: pirámide a la izquierda. */}
+        <Reveal className="mt-14 grid gap-8 md:mt-20 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-x-14 md:gap-y-6">
+          <div className="md:col-start-2 md:row-start-1 md:self-end">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-brand-light">Por qué registrar</p>
             <h3 className="font-display text-2xl font-bold leading-tight md:text-4xl">
               Tu marca es <span className="text-brand">la base de tu empresa</span>
@@ -92,18 +90,21 @@ export default function Risk() {
             <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/75">
               Tus ventas, tus anuncios y tu inventario se apoyan en el nombre. Si otro lo registra antes, esto es lo que te puede pasar:
             </p>
-            <ul className="mt-6 space-y-3">
-              {generales.map((r) => (
-                <li key={r.title} className="card-dark card-lift flex gap-4 p-5">
-                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand-light">{r.icon}</span>
-                  <div>
-                    <h4 className="font-display text-lg font-bold leading-snug">{r.title}</h4>
-                    <p className="mt-1 text-[15px] leading-relaxed text-white/75">{r.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
+          <div className="md:col-start-1 md:row-span-2 md:row-start-1 md:self-center">
+            <Piramide />
+          </div>
+          <ul className="space-y-3 md:col-start-2 md:row-start-2">
+            {generales.map((r) => (
+              <li key={r.title} className="card-dark card-lift flex gap-4 p-5">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand-light">{r.icon}</span>
+                <div>
+                  <h4 className="font-display text-lg font-bold leading-snug">{r.title}</h4>
+                  <p className="mt-1 text-[15px] leading-relaxed text-white/75">{r.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         <Reveal className="mt-14 md:mt-16">
