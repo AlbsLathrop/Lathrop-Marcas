@@ -45,6 +45,10 @@ export default function Privacidad() {
         </p>
         <List>
           <li>En el formulario del sitio: nombre, nombre de tu marca, rubro, si ya vendes con esa marca, teléfono y correo.</li>
+          <li>
+            En el buscador de marcas del sitio: nombre, WhatsApp, correo si lo das, el nombre de tu marca, a qué se dedica y el resultado de
+            la búsqueda (las clases revisadas y el nivel de riesgo).
+          </li>
           <li>Por WhatsApp o correo: tu número o dirección, el nombre de tu perfil, lo que me escribas y los documentos que me envíes.</li>
           <li>
             Si contratas: los datos necesarios para presentar la solicitud ante el INAPI y para emitir tu boleta o factura (por ejemplo,
@@ -61,6 +65,10 @@ export default function Privacidad() {
           </li>
           <li>Datos de navegación que registra el Píxel de Meta (ver sección 8).</li>
           <li>Registros técnicos del servidor que aloja el sitio, como dirección IP, tipo de navegador y fecha de la visita.</li>
+          <li>
+            Si usas el buscador de marcas, una huella cifrada de tu dirección IP (no la dirección misma), solo para limitar el número de
+            búsquedas y evitar abusos.
+          </li>
         </List>
         <p>
           <strong className="text-ink">Fuentes de acceso público.</strong> Para analizar tu marca consulto los registros públicos del INAPI y
@@ -105,6 +113,11 @@ export default function Privacidad() {
           responder dudas frecuentes y ordenar tu consulta. Ese asistente no toma decisiones que te produzcan efectos jurídicos: el análisis de
           tu marca y la propuesta los reviso y decido yo. Si prefieres hablar solo conmigo, dímelo en el chat.
         </p>
+        <p>
+          El buscador de marcas del sitio también es automático: una inteligencia artificial elige las clases según lo que describes y el
+          sistema compara tu marca con la base pública del INAPI. Es una búsqueda básica y orientativa: no es asesoría legal ni reemplaza el
+          Informe Marcario, que reviso yo.
+        </p>
       </Section>
 
       <Section title="5. Con quién comparto tus datos">
@@ -117,7 +130,7 @@ export default function Privacidad() {
           <li>
             <strong className="text-ink">Proveedores que me ayudan a operar</strong> y que tratan los datos por encargo mío: Meta Platforms
             (WhatsApp y Píxel de Meta), Vercel (alojamiento del sitio), n8n (automatización del formulario), Notion (registro de consultas),
-            Supabase (base de datos de mi software Markea), Telegram (avisos internos de nuevas consultas) y Google (correo y documentos).
+            Supabase (base de datos de mi software Markea), Anthropic (inteligencia artificial del buscador de marcas y del asistente de WhatsApp), Telegram (avisos internos de nuevas consultas) y Google (correo y documentos).
           </li>
         </List>
       </Section>
