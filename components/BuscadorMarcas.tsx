@@ -7,6 +7,9 @@ import {
   buscar,
   similaresTexto,
   textoResultado,
+  recomendacion,
+  ETAPAS,
+  type Etapa,
   textoWa,
   waUrl,
   avisarClic,
@@ -235,41 +238,49 @@ export default function BuscadorMarcas() {
   )
 }
 
+// Lo que el Informe responde y el buscador no. Deja claro que el análisis es trabajo de un abogado y es pagado.
+const EN_EL_INFORME = [
+  'Cuáles son esas marcas, de quién son y qué protegen.',
+  'Si alguien se podría oponer y qué tan probable es.',
+  'Logos, clases relacionadas y el detalle de lo que vendes.',
+  'Mi recomendación: presentar así, ajustar el nombre o elegir otras clases.',
+]
+
 function VistaResultado({ r, onOtra }: { r: Resultado; onOtra: () => void }) {
   const t = textoResultado(r)
+  const [etapa, setEtapa] = useState<Etapa | null>(null)
   const informePrimero = r.riesgo !== 'bajo'
   const clic = (boton: 'informe' | 'registro') => {
     avisarClic(r.ref, boton)
   }
   const btnPrimario = 'btn-wa inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-deep px-4 font-semibold text-white hover:bg-brand-darker'
   const btnSecundario = 'btn-wa inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg border border-brand-deep bg-white px-4 font-semibold text-brand-deep hover:bg-bone'
-  const informe = (
-    <div className="rounded-xl border border-bone-line bg-white p-5">
-      <p className="font-semibold text-[#0E1329]">Informe Marcario</p>
-      <p className="mt-1 text-sm text-graphite">Te digo con claridad si conviene registrar, qué marcas te pueden complicar y cómo ajustar el nombre o las clases.</p>
-      <a href={waUrl(textoWa.informe(r.marca, r.riesgo))} target="_blank" rel="noopener noreferrer" onClick={() => clic('informe')} data-sin-lead className={`mt-4 ${informePrimero ? btnPrimario : btnSecundario}`}>
-        <WaIcon className="h-5 w-5" /> Pedir mi Informe
-      </a>
-    </div>
-  )
-  const registro = (
-    <div className="rounded-xl border border-bone-line bg-white p-5">
-      <p className="font-semibold text-[#0E1329]">Registro de marca</p>
-      <p className="mt-1 text-sm text-graphite">Si ya lo tienes claro, presento la solicitud ante INAPI y la sigo hasta que tu marca quede registrada.</p>
-      <a href={waUrl(textoWa.registro(r.marca))} target="_blank" rel="noopener noreferrer" onClick={() => clic('registro')} data-sin-lead className={`mt-4 ${informePrimero ? btnSecundario : btnPrimario}`}>
-        <WaIcon className="h-5 w-5" /> Iniciar el registro
-      </a>
-    </div>
-  )
+  const linkInforme = { href: waUrl(textoWa.informe(r.marca, r.riesgo, etapa)), target: '_blank', rel: 'noopener noreferrer', onClick: () => clic('informe'), 'data-sin-lead': true }
+  const linkRegistro = { href: waUrl(textoWa.registro(r.marca, etapa)), target: '_blank', rel: 'noopener noreferrer', onClick: () => clic('registro'), 'data-sin-lead': true }
+  const clasesConParecidas = r.clases.filter((c) => c.similares > 0).length
+
   return (
     <div className="space-y-5" aria-live="polite">
+      {/* 1. El resultado, en una mirada */}
       <div className="card aparece p-6 md:p-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-deep">Resultado para &quot;{r.marca}&quot;</p>
         <div className="mt-3 flex items-center gap-3">
           <Medidor riesgo={r.riesgo} />
           <h2 className="text-2xl font-bold text-[#0E1329] md:text-3xl">{t.titulo}</h2>
         </div>
-        <p className="mt-3 text-base text-[#0E1329]">{t.bajada}</p>
+
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="rounded-xl border border-bone-line bg-bone px-4 py-3">
+            <p className="text-3xl font-bold leading-none text-brand">{similaresTexto(r.similares)}</p>
+            <p className="mt-1.5 text-xs text-graphite">{r.similares === 1 ? 'marca vigente parecida' : 'marcas vigentes parecidas'}</p>
+          </div>
+          <div className="rounded-xl border border-bone-line bg-bone px-4 py-3">
+            <p className="text-3xl font-bold leading-none text-[#0E1329]">{clasesConParecidas}<span className="text-lg font-semibold text-graphite"> de {r.clases.length}</span></p>
+            <p className="mt-1.5 text-xs text-graphite">{r.clases.length === 1 ? 'clase de tu rubro' : 'clases de tu rubro'} con parecidas</p>
+          </div>
+        </div>
+
+        <p className="mt-4 text-base text-[#0E1329]">{t.bajada}</p>
         <p className="mt-2 text-sm text-graphite">{t.detalle}</p>
 
         <ul className="mt-5 divide-y divide-bone-line border-y border-bone-line">
@@ -289,11 +300,60 @@ function VistaResultado({ r, onOtra }: { r: Resultado; onOtra: () => void }) {
         <p className="mt-4 text-xs text-graphite">{AVISO} No muestra las marcas encontradas ni revisa logos: ese análisis va en el Informe.</p>
       </div>
 
-      <div className="aparece" style={{ animationDelay: '600ms' }}>
-        <p className="mb-3 font-semibold text-[#0E1329]">¿Qué sigue?</p>
-        <div className="grid gap-4 md:grid-cols-2">
-          {informePrimero ? <>{informe}{registro}</> : <>{registro}{informe}</>}
+      {/* 2. Una pregunta corta y opcional: califica al lead y ajusta la recomendación */}
+      <div className="card aparece p-5 md:p-6" style={{ animationDelay: '450ms' }}>
+        <p className="text-sm font-semibold text-[#0E1329]">¿En qué etapa está tu marca? <span className="font-normal text-graphite">(opcional)</span></p>
+        <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Etapa de tu marca">
+          {ETAPAS.map((e) => (
+            <button key={e.id} type="button" role="radio" aria-checked={etapa === e.id} onClick={() => setEtapa(etapa === e.id ? null : e.id)}
+              className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${etapa === e.id ? 'border-brand-deep bg-brand-deep text-white' : 'border-bone-line bg-white text-[#0E1329] hover:border-brand-deep'}`}>
+              {e.texto}
+            </button>
+          ))}
         </div>
+        <p className="mt-4 border-l-2 border-brand pl-3 text-[15px] text-[#0E1329]">{recomendacion(r.riesgo, etapa)}</p>
+      </div>
+
+      {/* 3. El cierre */}
+      <div className="aparece" style={{ animationDelay: '600ms' }}>
+        {informePrimero ? (
+          <div className="card p-6 md:p-8">
+            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-deep">Siguiente paso</p>
+            <p className="mt-2 text-xl font-bold text-[#0E1329]">Informe Marcario</p>
+            <p className="mt-1 text-sm text-graphite">Lo que esta búsqueda no puede decirte, revisado por mí, Alberto Lathrop, abogado especialista en marcas:</p>
+            <ul className="mt-4 space-y-2">
+              {EN_EL_INFORME.map((x) => (
+                <li key={x} className="flex items-start gap-2.5 text-[15px] text-[#0E1329]">
+                  <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  {x}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-graphite">Es un servicio pagado. Te envío la propuesta por WhatsApp antes de empezar, la entrega es en 3 a 5 días hábiles y se acredita si sigues con el registro.</p>
+            <a {...linkInforme} className={`mt-5 ${btnPrimario}`}>
+              <WaIcon className="h-5 w-5" /> Pedir mi Informe
+            </a>
+            <p className="mt-4 text-center text-sm text-graphite">
+              ¿Ya lo tienes claro? <a {...linkRegistro} className="font-medium text-brand-deep underline underline-offset-2">Iniciar el registro directo</a>
+            </p>
+          </div>
+        ) : (
+          <>
+            <p className="mb-3 font-semibold text-[#0E1329]">¿Qué sigue?</p>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-bone-line bg-white p-5">
+                <p className="font-semibold text-[#0E1329]">Registro de marca</p>
+                <p className="mt-1 text-sm text-graphite">Defino las clases, presento la solicitud ante INAPI y sigo el expediente hasta que tu marca quede registrada.</p>
+                <a {...linkRegistro} className={`mt-4 ${btnPrimario}`}><WaIcon className="h-5 w-5" /> Iniciar el registro</a>
+              </div>
+              <div className="rounded-xl border border-bone-line bg-white p-5">
+                <p className="font-semibold text-[#0E1329]">Informe Marcario</p>
+                <p className="mt-1 text-sm text-graphite">Si quieres confirmar antes de invertir: reviso yo las marcas parecidas, logos y clases relacionadas. Es pagado y se acredita si sigues con el registro.</p>
+                <a {...linkInforme} className={`mt-4 ${btnSecundario}`}><WaIcon className="h-5 w-5" /> Pedir mi Informe</a>
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       <p className="text-center text-sm text-graphite">

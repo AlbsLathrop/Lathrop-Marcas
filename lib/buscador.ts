@@ -11,10 +11,22 @@ export interface ErrorBuscador { ok: false; codigo: string; error: string; error
 
 // La marca va entre comillas: ALBS lee "MARCA <código>" (p. ej. MARCA V01) como código de anuncio, y una marca como "Vo2" lo confundiría.
 // Estos textos son variables (llevan la marca), así que no son parte de los 17 textos fijos de lib/contact.ts.
+// Etapa de la marca: pregunta opcional del resultado. Califica al lead y viaja en el mensaje de WhatsApp, que ALBS lee.
+export type Etapa = 'vende' | 'pronto' | 'idea'
+export const ETAPAS: { id: Etapa; texto: string; enMensaje: string }[] = [
+  { id: 'vende', texto: 'Ya vendo con ella', enMensaje: 'Ya vendo con esta marca.' },
+  { id: 'pronto', texto: 'La lanzo pronto', enMensaje: 'La voy a lanzar pronto.' },
+  { id: 'idea', texto: 'Es una idea por ahora', enMensaje: 'Por ahora es una idea.' },
+]
+const frase = (etapa?: Etapa | null) => {
+  const e = ETAPAS.find((x) => x.id === etapa)
+  return e ? ` ${e.enMensaje}` : ''
+}
+
 export const textoWa = {
-  informe: (marca: string, riesgo?: Riesgo) =>
-    `Hola Alberto, usé el buscador con mi marca "${marca}"${riesgo ? ` y me salió riesgo ${riesgo}` : ''}. Quiero pedir el Informe.`,
-  registro: (marca: string) => `Hola Alberto, usé el buscador con mi marca "${marca}". Quiero iniciar el registro.`,
+  informe: (marca: string, riesgo?: Riesgo, etapa?: Etapa | null) =>
+    `Hola Alberto, usé el buscador con mi marca "${marca}"${riesgo ? ` y me salió riesgo ${riesgo}` : ''}.${frase(etapa)} Quiero pedir el Informe.`,
+  registro: (marca: string, etapa?: Etapa | null) => `Hola Alberto, usé el buscador con mi marca "${marca}".${frase(etapa)} Quiero iniciar el registro.`,
   error: (marca: string) =>
     marca ? `Hola Alberto, quise usar el buscador con mi marca "${marca}" y no me funcionó. ¿Me ayudas a revisarla?` : 'Hola Alberto, quise usar el buscador de marcas y no me funcionó. ¿Me ayudas?',
   otra: (marca: string) => `Hola Alberto, ya usé el buscador y quiero revisar otra marca: "${marca}".`,
@@ -32,7 +44,7 @@ export function textoResultado(r: Resultado) {
     return {
       titulo: 'Riesgo alto',
       bajada: `La búsqueda encontró ${similaresTexto(n)} ${marcas(n)} a "${r.marca}" en las clases de tu rubro, y al menos una muy cercana.`,
-      detalle: 'Así como está, registrarla podría terminar en una oposición o en un rechazo de INAPI. Antes de pagar tasas, conviene ver cuáles son esas marcas y cómo ajustar el nombre o las clases.',
+      detalle: 'Así como está, registrarla podría terminar en una oposición o en un rechazo de INAPI.',
     }
   }
   if (r.riesgo === 'medio') {
@@ -47,6 +59,21 @@ export function textoResultado(r: Resultado) {
     bajada: `En esta búsqueda automática no aparecieron marcas vigentes muy parecidas a "${r.marca}" en las clases revisadas.`,
     detalle: 'Es una buena señal, pero no es una garantía: la búsqueda no revisa logos, marcas en otras clases relacionadas ni el detalle de cada producto. Eso lo cubre el Informe.',
   }
+}
+
+// Qué conviene hacer, según el riesgo y (si la contestó) la etapa. Nunca promete resultado ni dice "disponible".
+export function recomendacion(riesgo: Riesgo, etapa?: Etapa | null): string {
+  if (riesgo === 'alto') {
+    if (etapa === 'vende') return 'Si ya vendes con este nombre, lo urgente es saber si alguien te puede pedir que lo dejes de usar y qué opciones tienes. Empieza por el Informe.'
+    if (etapa) return 'Es el mejor momento para revisarlo: antes de invertir en logo, envases y publicidad con un nombre que te pueden objetar. Empieza por el Informe.'
+    return 'Con un riesgo alto, presentar la solicitud sin revisar puede costarte tasas y meses de trámite. Empieza por el Informe.'
+  }
+  if (riesgo === 'medio') {
+    if (etapa === 'vende') return 'Si ya vendes con ella, conviene saber pronto si esas marcas te pueden complicar y cómo protegerte. Empieza por el Informe.'
+    return 'Antes de presentar, el Informe te dice si conviene hacerlo así o ajustar el nombre o las clases.'
+  }
+  if (etapa === 'vende') return 'Si ya vendes con ella, registrarla pronto te protege de que otra persona la inscriba antes que tú.'
+  return 'Puedes confirmar con el Informe antes de invertir, o pasar directo al registro si ya lo tienes claro.'
 }
 
 export async function buscar(datos: Record<string, unknown>): Promise<Resultado | ErrorBuscador> {
